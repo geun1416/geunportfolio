@@ -424,8 +424,8 @@ function PdfDoc() {
       <Sheet no={no} className="arch">
         <div className="arch__head">
           <p className="eyebrow">Archive</p>
-          <h2>2019 — 2025</h2>
-          <p>2019년부터 이어 온 웹·모바일 디자인과 퍼블리싱 작업입니다. 홈페이지, 예약 서비스, QR 출입, 앱까지 여러 분야의 화면을 만들었습니다.</p>
+          <h2>2016 — 2025</h2>
+          <p>2016년부터 이어 온 웹·모바일·상세페이지 디자인과 퍼블리싱 작업입니다. 쇼핑몰 상세페이지, 홈페이지, 예약 서비스, QR 출입, 앱까지 여러 분야의 화면을 만들었습니다.</p>
         </div>
         <ul className="arch__list">
           {ARCHIVE.map((a) => (

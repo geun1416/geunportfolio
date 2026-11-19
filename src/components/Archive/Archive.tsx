@@ -25,8 +25,8 @@ function Archive() {
     <section className="archive" id="archive" data-stop onPointerMove={move}>
       <header className="archive__head">
         <p className="archive__label">Archive</p>
-        <h2 className="archive__title">2019 — 2025</h2>
-        <p className="archive__desc">2019년부터 이어 온 웹·모바일 디자인과 퍼블리싱 작업입니다.<br />홈페이지, 예약 서비스, QR 출입, 앱까지 여러 분야의 화면을 만들었습니다.</p>
+        <h2 className="archive__title">2016 — 2025</h2>
+        <p className="archive__desc">2016년부터 이어 온 웹·모바일·상세페이지 디자인과 퍼블리싱 작업입니다.<br />쇼핑몰 상세페이지, 홈페이지, 예약 서비스, QR 출입, 앱까지 여러 분야의 화면을 만들었습니다.</p>
       </header>
 
       <ul className="archive__list" onPointerLeave={() => setActive(null)}>
