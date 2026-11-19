@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
-import { ARCHIVE } from "../../data/archive";
+import { ARCHIVE, COMPANIES } from "../../data/archive";
 import "./Archive.css";
 
 // 이전 작업 목록 — 줄에 마우스를 올리면 화면 캡처가 커서를 따라 뜸
@@ -25,12 +25,18 @@ function Archive() {
     <section className="archive" id="archive" data-stop onPointerMove={move}>
       <header className="archive__head">
         <p className="archive__label">Archive</p>
-        <h2 className="archive__title">2016 — 2025</h2>
+        <h2 className="archive__title">2016 — 2026</h2>
         <p className="archive__desc">2016년부터 이어 온 웹·모바일·상세페이지 디자인과 퍼블리싱 작업입니다.<br />쇼핑몰 상세페이지, 홈페이지, 예약 서비스, QR 출입, 앱까지 여러 분야의 화면을 만들었습니다.</p>
       </header>
 
       <ul className="archive__list" onPointerLeave={() => setActive(null)}>
-        {ARCHIVE.map((a, i) => (
+        {ARCHIVE.map((a, i) => [
+          i === 0 || ARCHIVE[i - 1].company !== a.company ? (
+            <li key={`c-${a.company}`} className="archive__company">
+              <strong>{COMPANIES.find((c) => c.id === a.company)?.name}</strong>
+              <span>{COMPANIES.find((c) => c.id === a.company)?.period}</span>
+            </li>
+          ) : null,
           <li
             key={a.title}
             className={`archive__row${active === i ? " is-active" : ""}${a.thumb ? " has-thumb" : ""}`}
@@ -47,8 +53,8 @@ function Archive() {
                 <i key={r}>{r}</i>
               ))}
             </span>
-          </li>
-        ))}
+          </li>,
+        ])}
       </ul>
 
       <div ref={previewRef} className={`archive__preview${item?.thumb ? " is-on" : ""}`} aria-hidden="true">

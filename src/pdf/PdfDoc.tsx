@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { CHAPTERS, fullTitle, type Chapter, type Detail, type Layout, type Work } from "../data/chapters";
-import { ARCHIVE } from "../data/archive";
+import { ARCHIVE, COMPANIES } from "../data/archive";
 import { EMAIL, FACTS, PILLARS, SITE_URL, TOOLS } from "../data/profile";
 import "../styles/reset.css";
 import "../styles/common.css";
@@ -424,11 +424,17 @@ function PdfDoc() {
       <Sheet no={no} className="arch">
         <div className="arch__head">
           <p className="eyebrow">Archive</p>
-          <h2>2016 — 2025</h2>
+          <h2>2016 — 2026</h2>
           <p>2016년부터 이어 온 웹·모바일·상세페이지 디자인과 퍼블리싱 작업입니다. 쇼핑몰 상세페이지, 홈페이지, 예약 서비스, QR 출입, 앱까지 여러 분야의 화면을 만들었습니다.</p>
         </div>
         <ul className="arch__list">
-          {ARCHIVE.map((a) => (
+          {ARCHIVE.map((a, i) => [
+            i === 0 || ARCHIVE[i - 1].company !== a.company ? (
+              <li key={`c-${a.company}`} className="arch__company">
+                <strong>{COMPANIES.find((c) => c.id === a.company)?.name}</strong>
+                <span>{COMPANIES.find((c) => c.id === a.company)?.period}</span>
+              </li>
+            ) : null,
             <li key={a.title}>
               <span className="arch__year">{a.year}</span>
               <span className="arch__thumb">{a.thumb && <img src={`/works/archive/${a.thumb}.webp`} alt="" />}</span>
@@ -437,8 +443,8 @@ function PdfDoc() {
                 {a.client && <em>{a.client}</em>}
               </span>
               <span className="arch__role">{a.role.join(" · ")}</span>
-            </li>
-          ))}
+            </li>,
+          ])}
         </ul>
       </Sheet>
     ),

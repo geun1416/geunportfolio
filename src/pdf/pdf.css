@@ -121,9 +121,12 @@ html, body { background: #D9D4CB; }
 .arch__head h2 { font-family: var(--font-en); font-weight: 600; font-size: 28pt; line-height: 1; }
 .arch__head p:last-child { margin-top: 5mm; font-size: 9pt; line-height: 1.7; color: var(--color-text-muted); }
 .arch__list { list-style: none; border-top: 0.4mm solid var(--color-text); }
-.arch__list li { display: grid; grid-template-columns: 17mm 20mm 1fr 44mm; align-items: center; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.2mm solid var(--color-border); }
+.arch__list li { display: grid; grid-template-columns: 17mm 20mm 1fr 44mm; align-items: center; gap: 3mm; padding: 1mm 0; border-bottom: 0.2mm solid var(--color-border); }
+.arch__list li.arch__company { display: flex; justify-content: space-between; align-items: baseline; padding: 2.4mm 0 0.8mm; }
+.arch__company strong { font-size: 8pt; color: var(--color-accent); }
+.arch__company span { font-family: var(--font-en); font-size: 7.5pt; color: var(--color-text-muted); }
 .arch__year { font-family: var(--font-en); font-size: 8.5pt; color: var(--color-text-muted); }
-.arch__thumb { height: 11mm; border-radius: 1mm; overflow: hidden; background: var(--color-bg-secondary); }
+.arch__thumb { height: 9mm; border-radius: 1mm; overflow: hidden; background: var(--color-bg-secondary); }
 .arch__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .arch__name { font-size: 9.5pt; font-weight: 600; }
 .arch__name em { font-style: normal; font-weight: 400; font-size: 8pt; color: var(--color-text-muted); margin-left: 2mm; }
