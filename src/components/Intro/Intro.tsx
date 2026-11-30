@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CHAPTERS } from "../../data/chapters";
-import FlowCard from "../Motion/FlowCard";
 import "./Intro.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,9 +11,8 @@ const NAME = "Kim Jieun";
 function Intro() {
   const sectionRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  // 카드 단계에 맞춰 문구의 단어에 색이 들어옴 (기획 → 디자인 → 설득)
-  const [word, setWord] = useState(2);
-  const onStep = useCallback((i: number) => setWord(i), []);
+  // 문구 중 '디자인하고,'에 챕터 색
+  const word: number = 1;
 
   useEffect(() => {
     const section = sectionRef.current!;
@@ -23,18 +21,12 @@ function Intro() {
 
     const ctx = gsap.context(() => {
       if (!reduce) {
-        // 첫 진입: 위에서 아래 순서로 살짝씩 등장 (인사 화면이 있으면 들어간 뒤에 재생)
+        // 첫 진입 (인사 화면이 있으면 들어간 뒤에 재생)
         const waiting = document.documentElement.classList.contains("is-entering");
         const tl = gsap.timeline({ defaults: { ease: "power3.out" }, paused: waiting, delay: waiting ? 0.35 : 0 });
         if (waiting) window.addEventListener("site:enter", () => tl.play(), { once: true });
-        tl
-          .from(q(".intro__label"), { autoAlpha: 0, y: 12, duration: 0.6 }, 0.1)
-          .from(q(".intro__char"), { autoAlpha: 0, yPercent: 60, duration: 0.7, stagger: 0.04 }, 0.2)
-          .from(q(".intro__name-kr"), { autoAlpha: 0, x: -8, duration: 0.6 }, 0.7)
-          .from(q(".intro__title"), { autoAlpha: 0, y: 20, duration: 0.7 }, 0.75)
-          .from(q(".intro__desc"), { autoAlpha: 0, y: 12, duration: 0.6 }, 0.9)
-          .from(q(".intro__flow"), { autoAlpha: 0, y: 24, duration: 0.8 }, 1.0)
-          .from(q(".intro__scroll"), { autoAlpha: 0, duration: 0.6 }, 1.3);
+        // 한 번에 짧게 나타남 (글자별 등장은 기다리는 시간이 길어서 뺌)
+        tl.from(q(".intro__main, .intro__keywords"), { autoAlpha: 0, y: 14, duration: 0.7 }).from(q(".intro__scroll"), { autoAlpha: 0, duration: 0.5 }, 0.3);
       }
 
       // 스크롤 시 내용이 살짝 위로 밀리며 흐려짐
@@ -79,9 +71,6 @@ function Intro() {
             <em className={`intro__word intro__word--persuade${word === 2 ? " is-on" : ""}`}>설득합니다.</em>
           </p>
           <p className="intro__desc">복잡한 이야기를 한 장으로 정리합니다.</p>
-          <div className="intro__flow">
-            <FlowCard onStep={onStep} />
-          </div>
         </div>
 
         <nav className="intro__keywords" aria-label="역량 바로가기 (모바일)">

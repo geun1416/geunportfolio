@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import "./FlowCard.css";
 
 // 첫 화면 카드: 화면설계서 → 디자인 시안 → 제안서로 같은 블록이 모양을 바꿔 가며 이어짐
@@ -56,14 +56,9 @@ const BADGES = [
 type Props = { onStep?: (i: number) => void };
 
 function FlowCard({ onStep }: Props) {
-  const [i, setI] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setI((v) => (v + 1) % STAGES.length), 2600);
-    return () => window.clearInterval(id);
-  }, []);
-  useEffect(() => onStep?.(i), [i, onStep]);
+  // 움직임 없이 '디자인 시안' 단계로 고정 (돌아가는 모션은 산만해서 뺌)
+  const i: number = 1;
+  useEffect(() => onStep?.(i), [onStep]);
 
   const st = STAGES[i];
   return (

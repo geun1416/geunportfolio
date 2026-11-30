@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CHAPTERS, fullTitle, panelsOf, workPanelIndex } from "../../data/chapters";
+import { CHAPTERS, displayOrder, fullTitle, panelsOf, workPanelIndex } from "../../data/chapters";
 import type { ChapterActive } from "../Chapter/Chapter";
 import { scrollToY } from "../../lib/scroll";
 import "./SideNav.css";
@@ -73,7 +73,8 @@ function SideNav() {
           const panels = panelsOf(ch);
           // 현재 장이 속한 작업물 번호 (표지면 -1)
           const p = panels[active.panel];
-          const activeWork = isActive && p && p.kind !== "cover" ? p.index : -1;
+          const activeWork = isActive && p && (p.kind === "work" || p.kind === "detail") ? p.index : -1;
+          const inMore = isActive && p?.kind === "more";
           return (
             <li key={ch.id} className="side-nav__group">
               <button
@@ -86,13 +87,17 @@ function SideNav() {
                 <span className="side-nav__text">{ch.text}</span>
               </button>
               <ul className={`side-nav__works${isOpen ? " is-open" : ""}`} style={{ "--kw": `var(${ch.token})` } as React.CSSProperties}>
-                {ch.works.map((w, wi) => (
+                {displayOrder(ch).map((wi) => {
+                  const w = ch.works[wi];
+                  const on = activeWork === wi || (inMore && !w.featured);
+                  return (
                   <li key={w.id}>
-                    <button type="button" className={`side-nav__work${activeWork === wi ? " is-active" : ""}`} onClick={() => goTo(ci, workPanelIndex(ch, wi))} tabIndex={isOpen ? 0 : -1}>
+                    <button type="button" className={`side-nav__work${on ? " is-active" : ""}`} onClick={() => goTo(ci, workPanelIndex(ch, wi))} tabIndex={isOpen ? 0 : -1}>
                       {fullTitle(w)}
                     </button>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </li>
           );

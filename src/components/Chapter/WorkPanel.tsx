@@ -14,6 +14,7 @@ const isTbd = (v: string) => v === "작성 예정";
 function WorkPanel({ work, workIndex, detail, page = 0 }: Props) {
   // 재배치 애니메이션이 끝난 뒤에 번호 핀을 보여 줌
   const [settled, setSettled] = useState(!work.images?.rearrange);
+  const [open, setOpen] = useState(false);
   const no = String(workIndex + 1).padStart(2, "0");
   const img = work.images;
 
@@ -28,7 +29,7 @@ function WorkPanel({ work, workIndex, detail, page = 0 }: Props) {
       <article className="chapter__panel work work--detail" aria-label={`${fullTitle(work)} 상세`}>
         <header className="work__mini">
           <span className="work__no">{no}</span>
-          <span className="work__mini-title">{fullTitle(work)}</span>
+          <span className="work__mini-title">{work.title}</span>
           <span className="work__mini-tag">{pg ? pg.title : "Detail"}</span>
         </header>
         <div className="work__grid" data-count={slots.length} data-layout={layout}>
@@ -76,19 +77,20 @@ function WorkPanel({ work, workIndex, detail, page = 0 }: Props) {
   return (
     <article className="chapter__panel work" aria-label={fullTitle(work)}>
       <div className="work__text">
-        <span className="work__no">{no}</span>
-        {work.client && <p className="work__client">{work.client}</p>}
+        <div className="work__head">
+          <span className="work__no">{no}</span>
+          {work.client && <span className="work__client">{work.client}</span>}
+        </div>
         <h3 className="work__title">{work.title}</h3>
+        <p className="work__summary">{work.summary}</p>
         <dl className="work__meta">
-          {work.period && (
-            <div>
-              <dt>Period</dt>
-              <dd>{work.period}</dd>
-            </div>
-          )}
           <div>
             <dt>Role</dt>
             <dd>{work.role}</dd>
+          </div>
+          <div>
+            <dt>Output</dt>
+            <dd>{work.result}</dd>
           </div>
           {work.tools && (
             <div>
@@ -97,21 +99,25 @@ function WorkPanel({ work, workIndex, detail, page = 0 }: Props) {
             </div>
           )}
         </dl>
-        <p className="work__summary">{work.summary}</p>
-        <dl className="work__story">
-          {(
-            [
-              ["상황", work.problem],
-              ["한 일", work.approach],
-              ["결과물", work.result],
-            ] as const
-          ).map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd className={isTbd(v) ? "is-tbd" : undefined}>{v}</dd>
-            </div>
-          ))}
-        </dl>
+        {/* 상황·한 일은 접어 두고 필요할 때 펼쳐 봄 */}
+        <button type="button" className={`work__more${open ? " is-open" : ""}`} onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+          {open ? "과정 접기" : "과정 보기"} <span aria-hidden="true">+</span>
+        </button>
+        <div className={`work__fold${open ? " is-open" : ""}`}>
+          <dl className="work__story">
+            {(
+              [
+                ["상황", work.problem],
+                ["한 일", work.approach],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd className={isTbd(v) ? "is-tbd" : undefined}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         {work.link && (
           <a className="work__link" href={work.link.url} target="_blank" rel="noopener noreferrer">
             {work.link.label} <span aria-hidden="true">↗</span>

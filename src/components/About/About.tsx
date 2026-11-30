@@ -1,4 +1,4 @@
-import { CHAPTERS } from "../../data/chapters";
+import { CHAPTERS, chapterIndex } from "../../data/chapters";
 import "./About.css";
 
 import { FACTS, PILLARS, TOOLS } from "../../data/profile";
@@ -17,7 +17,7 @@ function About() {
           보이는 것은 모두 디자인합니다.
         </h2>
         <p className="about__desc">
-          웹 디자인과 퍼블리싱으로 시작해 화면 기획과 제안서 디자인까지 맡아 왔습니다.
+          상세페이지와 웹 디자인으로 시작해 화면 기획과 제안서 디자인까지 맡아 왔습니다.
           <br />
           복잡한 내용을 정리해 한눈에 보이는 화면과 문서로 만드는 일을 합니다.
         </p>
@@ -38,12 +38,12 @@ function About() {
             type="button"
             key={p.word}
             className="about__pillar"
-            style={{ "--kw": `var(${CHAPTERS[p.chapter].token})` } as React.CSSProperties}
-            onClick={() => goTo(p.chapter)}
+            style={{ "--kw": `var(${CHAPTERS[chapterIndex(p.chapter)].token})` } as React.CSSProperties}
+            onClick={() => goTo(chapterIndex(p.chapter))}
           >
             <span className="about__pillar-no">{p.no}</span>
             <span className="about__pillar-word">
-              {p.word} <em>{CHAPTERS[p.chapter].text} →</em>
+              {p.word} <em>{CHAPTERS[chapterIndex(p.chapter)].text} →</em>
             </span>
             <span className="about__pillar-line">{p.line}</span>
             <span className="about__pillar-items">

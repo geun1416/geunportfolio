@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CHAPTERS, fullTitle, panelsOf, workPanelIndex, type Chapter as ChapterData } from "../../data/chapters";
+import { CHAPTERS, displayNo, displayOrder, panelsOf, workPanelIndex, type Chapter as ChapterData } from "../../data/chapters";
 import { scrollToY } from "../../lib/scroll";
 import { registerStops } from "../../lib/steps";
 import WorkPanel from "./WorkPanel";
+import MorePanel from "./MorePanel";
 import "./Chapter.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,7 +33,8 @@ function Chapter({ chapter, index }: Props) {
   // 진행 표시: 표지는 INDEX, 작업물은 목차 번호와 같은 기준으로 "01 / 04"
   const current = panels[panel];
   const pad = (n: number) => String(n).padStart(2, "0");
-  const countLabel = !current || current.kind === "cover" ? "INDEX" : `${pad(current.index + 1)} / ${pad(chapter.works.length)}`;
+  const countLabel =
+    !current || current.kind === "cover" ? "INDEX" : current.kind === "more" ? "MORE" : `${pad(displayNo(chapter, current.index))} / ${pad(chapter.works.length)}`;
   const goWork = (wi: number) =>
     window.dispatchEvent(new CustomEvent<ChapterActive>("chapter:goto", { detail: { chapter: index, panel: workPanelIndex(chapter, wi) } }));
 
@@ -190,22 +192,32 @@ function Chapter({ chapter, index }: Props) {
               <span>{pad(chapter.works.length)} works</span>
             </div>
             <ol className="cover__rows">
-              {chapter.works.map((w, wi) => (
-                <li key={w.id}>
+              {displayOrder(chapter).map((wi, n) => {
+                const w = chapter.works[wi];
+                return (
+                <li key={w.id} className={w.featured ? undefined : "is-more"}>
                   <button type="button" className="cover__row" onClick={() => goWork(wi)}>
-                    <span className="cover__row-no">{pad(wi + 1)}</span>
-                    <span className="cover__row-title">{fullTitle(w)}</span>
+                    <span className="cover__row-no">{pad(n + 1)}</span>
+                    <span className="cover__row-title">
+                      {w.title}
+                      {w.client && <small>{w.client}</small>}
+                    </span>
                     <span className="cover__row-role">{w.role}</span>
-                    <span className="cover__row-year">{w.period.split(" ")[0]}</span>
+                    <span className="cover__row-year">{w.featured ? w.period.split(" ")[0] : "More"}</span>
                   </button>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           </nav>
         </div>
 
         {panels.slice(1).map((p, i) =>
-          p.kind === "cover" ? null : <WorkPanel key={`${p.work.id}-${p.kind}-${p.kind === "detail" ? p.page : 0}`} work={p.work} workIndex={p.index} detail={p.kind === "detail"} page={p.kind === "detail" ? p.page : 0} panelNo={i + 2} />
+          p.kind === "cover" ? null : p.kind === "more" ? (
+            <MorePanel key="more" items={p.items.map((x) => ({ ...x, no: displayNo(chapter, x.index) }))} />
+          ) : (
+            <WorkPanel key={`${p.work.id}-${p.kind}-${p.kind === "detail" ? p.page : 0}`} work={p.work} workIndex={displayNo(chapter, p.index) - 1} detail={p.kind === "detail"} page={p.kind === "detail" ? p.page : 0} panelNo={i + 2} />
+          )
         )}
       </div>
 

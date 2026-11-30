@@ -161,3 +161,84 @@
   .work__mini-title { flex: 1 1 60%; }
   .work__extras li:hover { transform: none; box-shadow: none; }
 }
+
+/* 표지 목차: 대표작이 아닌 작업은 한 단계 작게 */
+.cover__rows li.is-more .cover__row { padding: 12px 0; }
+.cover__rows li.is-more .cover__row-title { font-weight: 600; font-size: clamp(0.92rem, 1.1vw, 1.05rem); color: var(--color-text-muted); }
+.cover__rows li.is-more .cover__row-year { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* 그 밖의 작업: 카드 한 장에 모아 보기 */
+.work--more { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 110px calc(8vw + 140px) 96px 8vw; }
+.more__grid { flex: 1; min-height: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 20px; }
+.more__grid > li { min-height: 0; display: flex; }
+.more__card { flex: 1; min-height: 0; display: flex; flex-direction: column; text-align: left; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--kw) 7%, var(--color-bg)); border: 1px solid color-mix(in srgb, var(--kw) 14%, transparent); cursor: zoom-in; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease, border-color 0.45s ease; }
+.more__card:hover, .more__card:focus-visible { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(30, 24, 16, 0.14); border-color: color-mix(in srgb, var(--kw) 40%, transparent); }
+.more__thumb { position: relative; flex: 1 1 auto; min-height: 120px; overflow: hidden; background: color-mix(in srgb, var(--kw) 12%, var(--color-bg)); }
+.more__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.more__thumb--plain img, .more__thumb--doc img { object-fit: contain; object-position: center; padding: 18px; filter: drop-shadow(0 10px 18px rgba(40, 28, 16, 0.16)); }
+.more__card:hover .more__thumb img, .more__card:focus-visible .more__thumb img { transform: scale(1.035); }
+.more__empty { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-kr); font-size: 0.85rem; color: var(--color-text-muted); }
+.more__body { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; }
+.more__top { display: flex; align-items: baseline; gap: 10px; }
+.more__no { font-family: var(--font-en); font-weight: 500; font-size: 0.8rem; color: var(--color-text-muted); }
+.more__client { font-family: var(--font-kr); font-weight: 600; font-size: 0.8rem; color: var(--kw); }
+.more__title { font-family: var(--font-kr); font-weight: 700; font-size: clamp(1rem, 1.25vw, 1.15rem); letter-spacing: -0.01em; text-wrap: balance; }
+.more__role { font-family: var(--font-kr); font-size: 0.8rem; color: var(--color-text-muted); }
+.more__summary { font-family: var(--font-kr); font-size: 0.88rem; line-height: 1.6; color: var(--color-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.more__cta { margin-top: 4px; font-family: var(--font-kr); font-weight: 600; font-size: 0.82rem; color: var(--kw); }
+.more__cta span { display: inline-block; transition: transform 0.35s ease; }
+.more__card:hover .more__cta span { transform: translateX(4px); }
+.more__note { margin: 0; }
+@media (max-height: 820px) {
+  .work--more { padding-top: 92px; padding-bottom: 72px; gap: 16px; }
+  .more__body { padding: 14px 16px 16px; gap: 4px; }
+  .more__summary { -webkit-line-clamp: 1; }
+}
+@media (max-width: 768px) {
+  .work--more { padding: 56px 6vw; }
+  .more__grid { grid-template-columns: 1fr; }
+  .more__thumb { flex: none; aspect-ratio: 16 / 10; }
+  .more__card:hover { transform: none; }
+}
+
+/* ── 정돈: 이미지가 주인공이 되도록 박스·틀·라벨을 줄임 ── */
+/* 틀 통일: 브라우저 막대·문서 테두리 없이 같은 모서리와 그림자 */
+.chapter .frame__bar { display: none; }
+.chapter .frame--screen, .chapter .frame--doc { border: 0; border-radius: 10px; box-shadow: 0 20px 44px -18px rgba(40, 28, 16, 0.3); }
+/* 대표 이미지: 색 판을 없애고 자리를 꽉 채움 */
+.chapter .stage { height: min(70vh, 46vw); background: transparent; border-radius: 0; }
+.chapter .stage__frame, .chapter .stage__frame.frame--doc, .chapter .stage__frame.frame--plain { width: min(100cqw, calc(100cqh * var(--r))); }
+.chapter .frame--plain .frame__view > img { filter: drop-shadow(0 18px 30px rgba(40, 28, 16, 0.16)); }
+/* 상세 타일·카드: 챕터 색 대신 같은 중립 바탕 */
+.chapter .tile, .chapter .more__card { background: color-mix(in srgb, var(--color-text) 4%, var(--color-bg)); }
+.chapter .more__card { border-color: transparent; }
+.chapter .more__card:hover, .chapter .more__card:focus-visible { border-color: color-mix(in srgb, var(--color-text) 12%, transparent); }
+.chapter .more__thumb { background: color-mix(in srgb, var(--color-text) 6%, var(--color-bg)); }
+.chapter .tile__cap { color: var(--color-text-muted); font-weight: 500; }
+
+/* 개요 글: 제목·요약·역할/결과물만, 과정은 접어 둠 */
+.work__head { display: flex; align-items: center; gap: 12px; }
+.work .work__client { margin: 0; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-border); font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); }
+.work .work__title { margin: 14px 0 0; font-size: clamp(1.75rem, 2.4vw, 2.4rem); letter-spacing: -0.02em; }
+.work .work__summary { margin: 16px 0 26px; font-weight: 500; font-size: 1.05rem; line-height: 1.65; color: var(--color-text); }
+.work .work__meta { grid-template-columns: 64px 1fr; gap: 10px 18px; padding: 18px 0; font-size: 0.9rem; line-height: 1.55; }
+.work .work__meta dd { color: var(--color-text); }
+.work__more { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-kr); font-weight: 600; font-size: 0.85rem; color: var(--kw); cursor: pointer; }
+.work__more span { display: inline-block; transition: transform 0.35s ease; }
+.work__more.is-open span { transform: rotate(45deg); }
+.work__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease; }
+.work__fold.is-open { grid-template-rows: 1fr; opacity: 1; }
+.work__fold > dl { min-height: 0; overflow: hidden; padding-top: 14px; }
+.work__note { margin-top: 16px; }
+
+/* 목차: 소속은 제목 뒤에 작게 */
+.cover__row-title small { margin-left: 10px; font-weight: 500; font-size: 0.78rem; color: var(--color-text-muted); }
+
+@media (max-height: 820px) {
+  .work .work__title { margin-top: 10px; }
+  .work .work__summary { margin: 12px 0 18px; font-size: 0.98rem; }
+  .work .work__meta { padding: 14px 0; }
+}
+/* 개요 장: 이미지 칸을 넓혀 대표 이미지를 크게 */
+.chapter .work:not(.work--detail):not(.work--more) { grid-template-columns: minmax(0, 9fr) minmax(0, 15fr); gap: 56px; }
+@media (max-width: 768px) { .chapter .work:not(.work--detail):not(.work--more) { grid-template-columns: 1fr; gap: 28px; } }

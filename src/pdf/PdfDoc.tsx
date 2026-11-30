@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CHAPTERS, fullTitle, type Chapter, type Detail, type Layout, type Work } from "../data/chapters";
+import { CHAPTERS, chapterIndex, fullTitle, type Chapter, type Detail, type Layout, type Work } from "../data/chapters";
 import { ARCHIVE, COMPANIES } from "../data/archive";
 import { EMAIL, FACTS, PILLARS, SITE_URL, TOOLS } from "../data/profile";
 import "../styles/reset.css";
@@ -271,7 +271,7 @@ function PdfDoc() {
           보이는 것은 모두 디자인합니다.
         </h2>
         <p className="about__desc">
-          웹 디자인과 퍼블리싱으로 시작해 화면 기획과 제안서 디자인까지 맡아 왔습니다. 복잡한 내용을 정리해 한눈에 보이는 화면과 문서로 만드는 일을 합니다.
+          상세페이지와 웹 디자인으로 시작해 화면 기획과 제안서 디자인까지 맡아 왔습니다. 복잡한 내용을 정리해 한눈에 보이는 화면과 문서로 만드는 일을 합니다.
         </p>
         <ul className="about__facts">
           {FACTS.map((f) => (
@@ -283,9 +283,9 @@ function PdfDoc() {
         </ul>
         <div className="about__pillars">
           {PILLARS.map((p) => (
-            <div key={p.word} style={{ "--kw": `var(${CHAPTERS[p.chapter].token})` } as React.CSSProperties}>
+            <div key={p.word} style={{ "--kw": `var(${CHAPTERS[chapterIndex(p.chapter)].token})` } as React.CSSProperties}>
               <span className="about__no">
-                {p.no} · {CHAPTERS[p.chapter].text}
+                {p.no} · {CHAPTERS[chapterIndex(p.chapter)].text}
               </span>
               <strong>{p.word}</strong>
               <p>{p.line}</p>
@@ -347,7 +347,7 @@ function PdfDoc() {
     [0, 1].forEach((pg) => detail(visualCh, pr.w, 1, pg));
 
     // 02 Proposal: 제안 · 기획 자료
-    const prop = CHAPTERS[2];
+    const prop = CHAPTERS[chapterIndex("proposal")];
     chapterCover(prop, 2, prop.works);
     prop.works.forEach((w, wi) => {
       overview(prop, w, wi);
@@ -355,7 +355,7 @@ function PdfDoc() {
     });
 
     // 03 UI/UX: 한 장 요약 + 디자인 시스템
-    const uiCh: Chapter = { ...CHAPTERS[0], text: "UI/UX" };
+    const uiCh: Chapter = { ...CHAPTERS[chapterIndex("strategy")], text: "UI/UX" };
     pages.push({
       chapter: uiCh,
       node: (no) => (

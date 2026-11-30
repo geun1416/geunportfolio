@@ -55,6 +55,7 @@ export const initStepper = () => {
 
   const onWheel = (e: WheelEvent) => {
     const cl = document.documentElement.classList;
+    if (cl.contains("lb-open") && (e.target as Element | null)?.closest?.(".lightbox__scroll")) return; // 긴 이미지는 안에서 스크롤
     if (cl.contains("lb-open") || cl.contains("is-entering")) return consume(e); // 크게 보기·인사 화면 중에는 이동하지 않음
     if (!desktop.matches || e.ctrlKey) return; // 모바일·확대(ctrl+휠)는 그대로
     const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
