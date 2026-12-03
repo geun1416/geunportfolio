@@ -19,7 +19,7 @@ export type ArchiveItem = {
 };
 
 export const ARCHIVE: ArchiveItem[] = [
-  { company: "pal", year: "2025–", title: "드론교통관리 시스템 KAC UTM", client: "한국공항공사", type: "Web", role: ["기획", "디자인", "퍼블리싱"] },
+  { company: "pal", year: "2024–", title: "드론교통관리 시스템 KAC UTM", client: "한국공항공사", type: "Web", role: ["기획", "디자인", "퍼블리싱"] },
   { company: "pal", year: "2024", title: "항공교통데이터포털 통계분석 시스템", client: "국토교통부", type: "Web", role: ["퍼블리싱"], thumb: "atfm-stats", device: "desktop" },
   { company: "pal", year: "2023", title: "항공권 예약 엔진(IBE)", client: "섬에어", type: "Web", role: ["퍼블리싱"] },
   { company: "pal", year: "2022", title: "군 감항인증 교육과정 홈페이지", type: "Web", role: ["퍼블리싱"] },

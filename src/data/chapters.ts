@@ -41,6 +41,10 @@ export type Work = {
   extras?: { src: string; caption: string }[];
   /** 대표 이미지 위 번호 핀 (x·y: 이미지 기준 %) */
   pins?: Pin[];
+  /** 같은 사업으로 묶어 보여 줄 때 (v2 스토리 띠) */
+  project?: "utm";
+  /** true면 목록에서 뺌 (데이터는 남겨 둠) */
+  hidden?: boolean;
   /** 웹에서 크게 보여 줄 대표작. pages: 남길 상세 장 번호 (없으면 전부). 대표작이 아니면 챕터 끝 카드로 모임 */
   featured?: { pages?: number[] };
 };
@@ -49,9 +53,10 @@ export type Pin = { x: number; y: number; text: string };
 /** screen = 브라우저 창, doc = 종이 문서, plain = 틀 없이 이미지만 (인쇄물·사진) */
 export type Frame = "screen" | "doc" | "plain";
 /** fit: contain = 자르지 않고 전체를 보여 줌, width = 가로를 꽉 채우고 위에서부터 (긴 페이지) */
-export type Detail = { src: string; caption: string; frame?: Frame; fit?: "contain" | "width"; widget?: "tokens" };
+/** col: masonry 배치에서 오른쪽 열에 둘 때 2 */
+export type Detail = { src: string; caption: string; frame?: Frame; fit?: "contain" | "width"; widget?: "tokens"; col?: 2 };
 /** feature-left: 첫 장 왼쪽 크게 / feature-top: 첫 장 위에 가로로 크게 / row: 한 줄 / gallery: 4×2 / top-wide: 위 여러 장 + 아래 가로 한 장 */
-export type Layout = "feature-left" | "feature-top" | "row" | "gallery" | "top-wide";
+export type Layout = "feature-left" | "feature-top" | "row" | "gallery" | "top-wide" | "masonry" | "pair";
 export type DetailPage = { title: string; layout?: Layout; items: Detail[] };
 
 export type Chapter = {
@@ -76,7 +81,153 @@ export const CHAPTERS: Chapter[] = [
     desc: "상품과 브랜드를 시각 언어로 옮기고,\n상세페이지·배너·화면까지 같은 기준으로 만드는 단계.",
     works: [
       {
+        id: "onbat",
+        client: "개인 작업",
+        title: "온밭 꿀고구마 선물세트",
+        period: "2026",
+        role: "기획 · 디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "농산물 선물세트 하나를 상세페이지, 스마트스토어 썸네일, 설 선물 사전예약 배너, 상자 스티커 · 띠지 · 감사 카드까지 한 브랜드로 만들었습니다.",
+        problem: "농산물은 사진만으로 차이를 보여 주기 어렵고, 온라인 판매 화면부터 받는 사람이 여는 상자까지 같은 브랜드로 느껴져야 했습니다.",
+        approach: "상세페이지는 고르는 이유 → 재배 · 선별 → 맛 → 즐기는 법 → 구성 · 가격 → 포장 → 보관 순서로 풀고, 맛은 막대 그래프로, 보관법은 해도 되는 것과 안 되는 것으로 나눴습니다. 썸네일은 한 장에 한 가지 정보만, 배너는 명절 분위기에 맞춰 붉은 포인트를 더했습니다. 상자에는 원형 스티커와 띠지를, 안에는 손글씨 느낌의 감사 카드를 넣어 받는 순간까지 이어지게 했습니다. 흙색 · 크라프트 톤과 굵은 제목 서체를 모든 결과물에 공통으로 썼습니다.",
+        result: "상세페이지 1종 (860px), 상품 썸네일 6장, 배너 4종, 원형 스티커 · 띠지 · 감사 카드",
+        note: "가상 브랜드(온밭)로 만든 개인 작업입니다. 가격 · 구성 · 기간 · 배송 조건은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/onbat/main.webp",
+          ratio: 1800 / 1200,
+          frame: "plain",
+          pages: [
+            {
+              title: "상세페이지",
+              items: [{ src: "/works/food/page.webp", caption: "전체 보기 (860px)", frame: "plain", fit: "width" }],
+            },
+            {
+              title: "패키지 · 동봉물",
+              layout: "gallery",
+              items: [
+                { src: "/works/onbat/mkbox.webp", caption: "상자 목업 · 원형 스티커 + 띠지", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/mkcard.webp", caption: "감사 카드 목업", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/stk.webp", caption: "원형 스티커", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/card.webp", caption: "감사 카드", frame: "plain", fit: "contain" },
+              ],
+            },
+            {
+              title: "스마트스토어 썸네일 6장",
+              layout: "gallery",
+              items: [
+                { src: "/works/onbat/t1.webp", caption: "01 대표 이미지", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/t2.webp", caption: "02 맛", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/t3.webp", caption: "03 산지 · 수확", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/t4.webp", caption: "04 구성 · 가격", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/t5.webp", caption: "05 포장 · 배송", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/t6.webp", caption: "06 보관 방법", frame: "plain", fit: "contain" },
+              ],
+            },
+            {
+              title: "설 선물 사전예약 배너",
+              layout: "masonry",
+              items: [
+                { src: "/works/onbat/b1.webp", caption: "PC 메인 1920×720", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/b3.webp", caption: "SNS 피드 1080×1080", frame: "plain", fit: "contain" },
+                { src: "/works/onbat/b2.webp", caption: "모바일 메인 750×1000", frame: "plain", fit: "contain", col: 2 },
+                { src: "/works/onbat/b4.webp", caption: "띠배너 1200×160", frame: "plain", fit: "contain", col: 2 },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "mossy",
+        client: "개인 작업",
+        title: "MOSSY ROOM 니트 런칭",
+        period: "2026",
+        role: "기획 · 디자인 · AI 이미지 생성 후 보정",
+        tools: "Figma, Photoshop, ChatGPT, Firefly",
+        summary: "니트 신상품 런칭을 가정해 860px 상세페이지와 PC · 모바일 · SNS · 띠배너 4종을 한 톤으로 만들었습니다.",
+        problem: "모델컷을 그냥 나열하면 핏 · 디테일 · 컬러처럼 고객이 궁금한 정보가 묻히고, 크기가 다른 배너도 하나의 캠페인으로 보여야 했습니다.",
+        approach: "상세페이지는 메인 → 상품 소개 → 디테일 → 핏 → 컬러 → 코디 → 관리 방법 순서로 나누고 컷마다 역할을 정했습니다. 배너는 같은 모델컷과 세리프 제목, 베이지 · 브라운 톤을 공통으로 두고 크기마다 사진과 글의 비중만 바꿨습니다. 모델컷은 AI로 생성한 뒤 색감과 조명 톤을 보정해 네 가지 컬러를 한 세트로 맞췄습니다.",
+        result: "상세페이지 1종 (860px), 웹 배너 4종 (1920×720 · 750×1000 · 1080×1080 · 1200×160)",
+        note: "가상 브랜드(MOSSY ROOM)로 만든 개인 작업입니다.",
+        panels: 2,
+        images: {
+          main: "/works/detail-page/main.webp",
+          ratio: 1800 / 1060,
+          frame: "plain",
+          pages: [
+            {
+              title: "상세페이지",
+              items: [{ src: "/works/detail-page/knit.webp", caption: "전체 보기", frame: "plain", fit: "width" }],
+            },
+            {
+              title: "배너 세트",
+              layout: "feature-top",
+              items: [
+                { src: "/works/print/web-pc.webp", caption: "PC 메인 배너 1920×720", frame: "plain", fit: "contain" },
+                { src: "/works/print/web-mo.webp", caption: "모바일 메인 750×1000", frame: "plain", fit: "contain" },
+                { src: "/works/print/web-sns.webp", caption: "SNS 피드 1080×1080", frame: "plain", fit: "contain" },
+                { src: "/works/print/web-strip.webp", caption: "이벤트 띠배너 1200×160", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "auvelle",
+        client: "개인 작업",
+        title: "AUVELLE 홀리데이 캠페인",
+        period: "2026",
+        role: "기획 · 디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "가상 향수 브랜드의 홀리데이 캠페인을 기획전 페이지, 팝업 · 배너 6종, 스마트스토어 썸네일 6장까지 한 톤으로 만들었습니다.",
+        problem: "하나의 이벤트를 기획전 페이지, 팝업, 배너, 상품 썸네일처럼 크기와 쓰임이 다른 곳에 동시에 알려야 했습니다.",
+        approach: "기획전은 메인 비주얼 → 쿠폰 혜택 → 상품 → 향 소개 → 선물 포장 → 유의사항 순서로 정리했습니다. 팝업과 배너는 같은 서체 · 색 · 쿠폰 모양을 두고 크기마다 한 가지 행동만 보이게 했고, 썸네일은 한 장에 한 가지 정보만 담았습니다. 병 디자인부터 다시 잡아 모든 컷의 제품이 같아 보이도록 맞췄습니다.",
+        result: "기획전 페이지 PC · 모바일, 팝업 · 배너 6종, 상품 썸네일 6장",
+        note: "가상 브랜드(AUVELLE)로 만든 개인 작업입니다. 가격 · 기간 · 혜택은 예시이며, 제품 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/auvelle/main.webp",
+          ratio: 1800 / 1200,
+          frame: "plain",
+          pages: [
+            {
+              title: "기획전 페이지",
+              layout: "pair",
+              items: [
+                { src: "/works/promo/pc.webp", caption: "PC 1200px", frame: "plain", fit: "width" },
+                { src: "/works/promo/mo.webp", caption: "모바일 750px", frame: "plain", fit: "width" },
+              ],
+            },
+            {
+              title: "팝업 · 배너 6종",
+              layout: "masonry",
+              items: [
+                { src: "/works/popup/b1.webp", caption: "메인 팝업 500×600", frame: "plain", fit: "contain" },
+                { src: "/works/popup/b6.webp", caption: "메신저 채널 이미지 800×400", frame: "plain", fit: "contain" },
+                { src: "/works/popup/b4.webp", caption: "카테고리 배너 1200×300", frame: "plain", fit: "contain" },
+                { src: "/works/popup/b3.webp", caption: "타임세일 띠배너 1920×80", frame: "plain", fit: "contain" },
+                { src: "/works/popup/b2.webp", caption: "리뷰 이벤트 팝업 500×600", frame: "plain", fit: "contain", col: 2 },
+                { src: "/works/popup/b5.webp", caption: "SNS 스토리 1080×1920", frame: "plain", fit: "contain", col: 2 },
+              ],
+            },
+            {
+              title: "스마트스토어 썸네일 6장",
+              layout: "gallery",
+              items: [
+                { src: "/works/smartstore/t1.webp", caption: "01 대표 이미지", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t2.webp", caption: "02 혜택 안내", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t3.webp", caption: "03 향 소개", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t4.webp", caption: "04 용량 안내", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t5.webp", caption: "05 사용 방법", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t6.webp", caption: "06 배송 · 포장 안내", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
         id: "detail-page",
+        hidden: true,
         client: "개인 작업",
         title: "쇼핑몰 상세페이지",
         period: "2026",
@@ -108,16 +259,45 @@ export const CHAPTERS: Chapter[] = [
         },
       },
       {
-        id: "print",
-        title: "홍보물 · 배너 디자인",
-        period: "",
-        role: "디자인",
+        id: "food",
+        hidden: true,
+        client: "개인 작업",
+        title: "농산물 선물세트 상세페이지",
+        period: "2026",
+        role: "기획 · 디자인 · AI 이미지 생성 후 보정",
         tools: "",
-        summary: "회사와 발주처의 리플렛, 포스터, 전시 부스, 시즌·이벤트 이미지와 쇼핑몰용 웹 배너를 만들었습니다.",
-        problem: "전시와 홍보 자리마다 UTM·UAM 사업을 짧은 시간 안에 설명할 인쇄물이 필요했습니다.",
-        approach: "사업 소개, 핵심 기능, 실적을 한 장 안에서 나눠 보여 주고, 행사 성격에 맞춰 색과 이미지를 정했습니다.",
-        result: "리플렛 2종, 포스터 2종, 전시 부스, 시즌·이벤트 이미지, 웹 배너 세트 4종(개인 작업)",
-        featured: { pages: [2, 0] },
+        summary: "꿀고구마 선물세트를 860px 상세페이지로, 재배부터 맛, 구성, 포장, 보관 방법까지 한 흐름으로 만들었습니다.",
+        problem: "농산물은 사진만으로 차이를 보여 주기 어려워서, 사는 사람이 궁금해하는 정보를 순서대로 풀어야 했습니다.",
+        approach: "메인 → 고르는 이유 → 재배 · 선별 → 맛 → 즐기는 법 → 구성 · 가격 → 포장 → 보관 → 배송 안내 순서로 나누고, 흙색과 크라프트 톤을 기준으로 정리했습니다. 맛은 단맛 · 촉촉함 같은 막대 그래프로, 보관법은 해도 되는 것과 안 되는 것으로 나눠 한눈에 보이게 했습니다.",
+        result: "상세페이지 1종 (860px)",
+        note: "가상 브랜드(온밭)로 만든 개인 작업입니다. 가격 · 구성 · 배송 조건은 예시이며, 제품 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/food/main.webp",
+          ratio: 4 / 3,
+          frame: "plain",
+          pages: [
+            {
+              title: "상세페이지",
+              items: [{ src: "/works/food/page.webp", caption: "전체 보기 (860px)", frame: "plain", fit: "width" }],
+            },
+          ],
+        },
+      },
+      {
+        id: "web-banner",
+        hidden: true,
+        client: "개인 작업",
+        title: "쇼핑몰 웹 배너 세트",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "니트 신상품 런칭을 가정해 PC 메인, 모바일 메인, SNS 피드, 띠배너 4종을 한 톤으로 만들었습니다.",
+        problem: "화면 크기와 비율이 모두 달라도 하나의 캠페인으로 보이게 해야 했습니다.",
+        approach: "같은 모델컷과 세리프 제목, 베이지·브라운 톤을 공통으로 두고, 크기마다 사진과 글의 비중만 바꿨습니다.",
+        result: "웹 배너 4종 (1920×720 · 750×1000 · 1080×1080 · 1200×160)",
+        note: "가상 브랜드(MOSSY ROOM)로 만든 개인 작업입니다. 모델컷은 AI 이미지 생성 후 보정했습니다.",
+        featured: {},
         panels: 2,
         images: {
           main: "/works/print/web-pc.webp",
@@ -125,21 +305,7 @@ export const CHAPTERS: Chapter[] = [
           frame: "plain",
           pages: [
             {
-              title: "리플렛 · 포스터",
-              layout: "row",
-              items: [
-                { src: "/works/print/leaflet-pal.webp", caption: "PAL Networks 리플렛", frame: "plain", fit: "contain" },
-                { src: "/works/print/leaflet-kac.webp", caption: "KAC UTM 리플렛", frame: "plain", fit: "contain" },
-                { src: "/works/print/poster-utm.webp", caption: "UTM/UATM 관제시스템 포스터", frame: "plain", fit: "contain" },
-                { src: "/works/print/poster-kpav.webp", caption: "K-PAV 실증 플랫폼 포스터", frame: "plain", fit: "contain" },
-              ],
-            },
-            {
-              title: "전시 · 시즌 이미지",
-              items: [{ src: "/works/print/collage.webp", caption: "전시 부스 · UTM 멤버십 이벤트 · 새해 인사 · 우주인재양성허브 배너", frame: "plain", fit: "contain" }],
-            },
-            {
-              title: "웹 배너 세트 (개인 작업)",
+              title: "배너 세트",
               layout: "feature-top",
               items: [
                 { src: "/works/print/web-pc.webp", caption: "PC 메인 배너 1920×720", frame: "plain", fit: "contain" },
@@ -147,6 +313,138 @@ export const CHAPTERS: Chapter[] = [
                 { src: "/works/print/web-sns.webp", caption: "SNS 피드 1080×1080", frame: "plain", fit: "contain" },
                 { src: "/works/print/web-strip.webp", caption: "이벤트 띠배너 1200×160", frame: "plain", fit: "contain" },
               ],
+            },
+          ],
+        },
+      },
+      {
+        id: "promo",
+        hidden: true,
+        client: "개인 작업",
+        title: "홀리데이 기획전 페이지",
+        period: "2026",
+        role: "기획 · 디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "향수 브랜드의 홀리데이 기획전을 PC와 모바일 페이지로, 혜택부터 상품과 선물 포장 안내까지 한 흐름으로 만들었습니다.",
+        problem: "기획전 페이지는 들어오자마자 기간과 혜택을 알아야 하고, 바로 상품으로 이어져야 했습니다.",
+        approach: "메인 비주얼 → 쿠폰 혜택 → 상품 리스트 → 향 소개 → 선물 포장 안내 → 유의사항 순서로 정리했습니다. 쿠폰은 쿠폰 모양 카드로, 상품은 할인가와 배지가 먼저 보이게 했고, 모바일은 한 줄 구성으로 다시 배치했습니다.",
+        result: "기획전 페이지 PC 1종 (1200px) · 모바일 1종 (750px)",
+        note: "가상 브랜드(AUVELLE)로 만든 개인 작업입니다. 가격 · 기간 · 혜택은 예시이며, 제품 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/promo/main.webp",
+          ratio: 1200 / 675,
+          frame: "plain",
+          pages: [
+            {
+              title: "기획전 페이지",
+              layout: "pair",
+              items: [
+                { src: "/works/promo/pc.webp", caption: "PC 1200px", frame: "plain", fit: "width" },
+                { src: "/works/promo/mo.webp", caption: "모바일 750px", frame: "plain", fit: "width" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "smartstore",
+        hidden: true,
+        client: "개인 작업",
+        title: "스마트스토어 상품 썸네일",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "향수 한 제품의 스마트스토어 대표·추가 이미지 6장을 1000×1000으로 만들었습니다.",
+        problem: "목록에서 작게 보이는 썸네일 몇 장 안에 혜택, 향, 용량, 배송 정보까지 전해야 했습니다.",
+        approach: "대표 이미지는 브랜드 표기만 작게 두고 제품을 보여 주고, 추가 이미지는 한 장에 한 가지 정보만 담았습니다. 같은 서체와 색, 브랜드 표기 위치를 맞춰 여섯 장이 한 세트로 보이게 했습니다.",
+        result: "상품 썸네일 6장 (1000×1000)",
+        note: "가상 브랜드(AUVELLE)로 만든 개인 작업입니다. 가격 · 혜택 · 배송 조건은 예시이며, 제품 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/smartstore/main.webp",
+          ratio: 1960 / 1320,
+          frame: "plain",
+          pages: [
+            {
+              title: "썸네일 6장",
+              layout: "gallery",
+              items: [
+                { src: "/works/smartstore/t1.webp", caption: "01 대표 이미지", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t2.webp", caption: "02 혜택 안내", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t3.webp", caption: "03 향 소개", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t4.webp", caption: "04 용량 안내", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t5.webp", caption: "05 사용 방법", frame: "plain", fit: "contain" },
+                { src: "/works/smartstore/t6.webp", caption: "06 배송 · 포장 안내", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "popup",
+        hidden: true,
+        client: "개인 작업",
+        title: "이벤트 팝업 · 배너 세트",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "홀리데이 캠페인 하나를 팝업, 띠배너, 카테고리 배너, SNS 스토리, 메신저 이미지 6종으로 만들었습니다.",
+        problem: "쇼핑몰 운영에서는 같은 이벤트를 크기와 쓰임이 다른 이미지 여러 장으로 동시에 알려야 했습니다.",
+        approach: "기획전과 같은 서체·색·쿠폰 모양을 공통으로 두고, 크기마다 한 가지 행동(쿠폰 받기, 리뷰 쓰기, 바로 가기)만 보이게 정리했습니다. 실제로 어디에 뜨는지 보이도록 쇼핑몰 화면과 휴대폰 화면에 얹은 목업도 함께 만들었습니다.",
+        result: "팝업 2종, 띠배너, 카테고리 배너, SNS 스토리, 메신저 이미지 (총 6종)",
+        note: "가상 브랜드(AUVELLE)로 만든 개인 작업입니다. 혜택과 기간은 예시이며, 제품 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/popup/main.webp",
+          ratio: 1800 / 1100,
+          frame: "plain",
+          pages: [
+            {
+              title: "6종",
+              layout: "masonry",
+              items: [
+                { src: "/works/popup/b1.webp", caption: "메인 팝업 500×600", frame: "plain", fit: "contain" },
+                { src: "/works/popup/b6.webp", caption: "메신저 채널 이미지 800×400", frame: "plain", fit: "contain" },
+                { src: "/works/popup/b4.webp", caption: "카테고리 배너 1200×300", frame: "plain", fit: "contain" },
+                { src: "/works/popup/b3.webp", caption: "타임세일 띠배너 1920×80", frame: "plain", fit: "contain" },
+                { src: "/works/popup/b2.webp", caption: "리뷰 이벤트 팝업 500×600", frame: "plain", fit: "contain", col: 2 },
+                { src: "/works/popup/b5.webp", caption: "SNS 스토리 1080×1920", frame: "plain", fit: "contain", col: 2 },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "print",
+        client: "PAL Networks",
+        title: "홍보물 · 배너 디자인",
+        period: "",
+        role: "디자인",
+        tools: "",
+        summary: "회사와 발주처의 리플렛, 포스터, 전시 부스, 시즌·이벤트 이미지를 만들었습니다.",
+        problem: "전시와 홍보 자리마다 UTM·UAM 사업을 짧은 시간 안에 설명할 인쇄물이 필요했습니다.",
+        approach: "사업 소개, 핵심 기능, 실적을 한 장 안에서 나눠 보여 주고, 행사 성격에 맞춰 색과 이미지를 정했습니다.",
+        result: "리플렛 1종, 포스터 2종, 전시 부스, 시즌·이벤트 이미지",
+        featured: {},
+        panels: 2,
+        images: {
+          main: "/works/print/main.webp",
+          ratio: 1800 / 668,
+          frame: "plain",
+          pages: [
+            {
+              title: "리플렛 · 포스터",
+              layout: "row",
+              items: [
+                { src: "/works/print/leaflet-pal.webp", caption: "PAL Networks 리플렛", frame: "plain", fit: "contain" },
+                { src: "/works/print/poster-utm.webp", caption: "UTM/UATM 관제시스템 포스터", frame: "plain", fit: "contain" },
+                { src: "/works/print/poster-kpav.webp", caption: "K-PAV 실증 플랫폼 포스터", frame: "plain", fit: "contain" },
+              ],
+            },
+            {
+              title: "전시 · 시즌 이미지",
+              items: [{ src: "/works/print/collage.webp", caption: "전시 부스 · UTM 멤버십 이벤트 · 새해 인사 · 우주인재양성허브 배너", frame: "plain", fit: "contain" }],
             },
           ],
         },
@@ -183,6 +481,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: "package",
+        hidden: true,
         client: "개인 작업",
         title: "향수 패키지 디자인",
         period: "2026",
@@ -202,7 +501,605 @@ export const CHAPTERS: Chapter[] = [
         },
       },
       {
+        id: "cardnews",
+        client: "개인 작업",
+        title: "SNS 카드뉴스",
+        period: "2026",
+        role: "디자인 (템플릿 활용)",
+        tools: "",
+        summary: "가상 리빙 브랜드의 집들이 선물 큐레이션 카드뉴스 3장을 만들었습니다.",
+        problem: "",
+        approach: "표지 → 선물 고르는 기준 → 마무리 순서로 세 장을 나누고, 베이지·브라운 톤과 아치 모양 사진 틀을 맞춰 한 세트로 보이게 했습니다.",
+        result: "인스타그램 카드뉴스 3장 (1080×1080)",
+        note: "가상 브랜드(온담 리빙)로 만든 개인 작업이며, 템플릿을 사용했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/cardnews/main.webp",
+          ratio: 2320 / 800,
+          frame: "plain",
+          details: [
+            { src: "/works/cardnews/c1.webp", caption: "01 표지", frame: "plain", fit: "contain" },
+            { src: "/works/cardnews/c2.webp", caption: "02 선물 고르는 기준", frame: "plain", fit: "contain" },
+            { src: "/works/cardnews/c3.webp", caption: "03 마무리", frame: "plain", fit: "contain" },
+          ],
+        },
+      },
+      {
+        id: "festival",
+        client: "개인 작업",
+        title: "솔내 달빛 야행 축제 홍보물",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "가상의 지역 야간 축제를 A2 포스터, 웹배너 3종, 가로 현수막, 굿즈 스티커까지 하나의 키비주얼로 만들었습니다.",
+        problem: "포스터처럼 세로로 긴 것부터 현수막처럼 아주 가로로 긴 것까지, 크기가 전혀 다른 홍보물이 한 축제로 읽혀야 했습니다.",
+        approach: "밤하늘 · 등불 일러스트를 키비주얼로 두고, 제목은 전통적인 느낌의 송명체로 통일했습니다. 크기마다 일러스트의 빈 하늘 쪽에 제목을 배치하고, 현수막은 왼쪽을 어둡게 눌러 멀리서도 일시와 장소가 읽히게 했습니다. 일러스트 소품은 하나씩 오려 흰 테두리를 둘러 굿즈 스티커로 만들었습니다.",
+        result: "포스터 1종 (A2), 웹배너 3종 (1920×720 · 750×1000 · 1080×1080), 가로 현수막 1종 (5000×900), 스티커 시트 1종",
+        note: "가상의 축제(솔내 달빛 야행)로 만든 개인 작업입니다. 축제명 · 주최 · 일정 · 프로그램은 모두 예시이며, 일러스트는 AI 이미지 생성 후 보정했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/festival/main.webp",
+          ratio: 1700 / 1180,
+          frame: "plain",
+          pages: [
+            {
+              title: "포스터 · 배너",
+              layout: "masonry",
+              items: [
+                { src: "/works/festival/poster.webp", caption: "포스터 A2", frame: "plain", fit: "contain" },
+                { src: "/works/festival/stk.webp", caption: "굿즈 스티커 시트", frame: "plain", fit: "contain" },
+                { src: "/works/festival/pc.webp", caption: "PC 메인 배너 1920×720", frame: "plain", fit: "contain", col: 2 },
+                { src: "/works/festival/mo.webp", caption: "모바일 배너 750×1000", frame: "plain", fit: "contain", col: 2 },
+                { src: "/works/festival/sns.webp", caption: "SNS 피드 1080×1080", frame: "plain", fit: "contain", col: 2 },
+              ],
+            },
+            {
+              title: "가로 현수막",
+              items: [{ src: "/works/festival/ban.webp", caption: "가로 현수막 5000×900", frame: "plain", fit: "contain" }],
+            },
+          ],
+        },
+      },
+      {
+        id: "cafe",
+        client: "개인 작업",
+        title: "모래정원 카페 메뉴판 · 인스타그램",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "동네 카페의 A4 메뉴판, 겨울 시즌 전단지, 인스타그램 피드 9칸 · 하이라이트 · 스토리까지 한 브랜드 톤으로 만들었습니다.",
+        problem: "메뉴판은 메뉴와 가격을 빠르게 찾을 수 있어야 하고, 전단지는 신메뉴 하나가 먼저 보여야 했습니다. 인스타그램은 피드 전체를 한눈에 봤을 때도 같은 가게로 느껴져야 했습니다.",
+        approach: "메뉴판은 커피 · 논커피 · 디저트로 나누고 가격을 오른쪽 끝에 맞춰 한 줄로 읽히게 했습니다. 전단지는 사진을 크게 쓰고 메뉴명과 가격, 할인 쿠폰만 남겼습니다. 인스타그램은 사진 게시물 사이에 메뉴 · 영업 안내 같은 글 게시물을 바둑판처럼 섞어 피드가 단조롭지 않게 했고, 하이라이트 아이콘과 스토리 템플릿까지 같은 색으로 맞췄습니다. 둥근 제목 서체와 손글씨 포인트로 편안한 동네 카페 분위기를 냈습니다.",
+        result: "메뉴판 1종 (A4), 시즌 전단지 1종 (A4), 인스타그램 게시물 9개 · 하이라이트 커버 5종 · 스토리 1종",
+        note: "가상 브랜드(모래정원)로 만든 개인 작업입니다. 메뉴 · 가격 · 할인 조건은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/cafe/main.webp",
+          ratio: 1800 / 1200,
+          frame: "plain",
+          pages: [
+            {
+              title: "메뉴판 · 전단지",
+              items: [
+                { src: "/works/cafe/menu.webp", caption: "메뉴판 A4", frame: "plain", fit: "contain" },
+                { src: "/works/cafe/flyer.webp", caption: "시즌 메뉴 전단지 A4", frame: "plain", fit: "contain" },
+              ],
+            },
+            {
+              title: "인스타그램",
+              layout: "masonry",
+              items: [
+                { src: "/works/cafe/prof.webp", caption: "프로필 · 피드 9칸 · 하이라이트", frame: "plain", fit: "contain" },
+                { src: "/works/cafe/ig2.webp", caption: "글 게시물 · 겨울 메뉴", frame: "plain", fit: "contain", col: 2 },
+                { src: "/works/cafe/ig6.webp", caption: "글 게시물 · 영업 안내", frame: "plain", fit: "contain", col: 2 },
+                { src: "/works/cafe/story.webp", caption: "스토리 템플릿 1080×1920", frame: "plain", fit: "contain", col: 2 },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "booktalk",
+        client: "개인 작업",
+        title: "독립서점 북토크 포스터",
+        period: "2026",
+        role: "디자인",
+        tools: "",
+        summary: "가상의 동네 서점에서 여는 작가 북토크를 사진 없이 글자와 선만으로 포스터와 SNS 이미지로 만들었습니다.",
+        problem: "사진이나 일러스트 없이, 책의 분위기와 행사 정보를 글자만으로 전해야 했습니다.",
+        approach: "책 제목을 세로쓰기 명조로 크게 세워 첫눈에 들어오게 하고, 책 속 문장 · 진행 순서 · 일시 정보를 얇은 선으로 나눈 칸에 정리했습니다. 붉은 원 하나만 포인트로 써서 선착순 정보를 강조했습니다.",
+        result: "포스터 1종 (A2), SNS 이미지 1종 (1080×1080)",
+        note: "가상의 서점(책방 오후세시)과 책 · 작가로 만든 개인 작업입니다. 일정 · 가격은 예시입니다.",
+        panels: 1,
+        images: {
+          main: "/works/booktalk/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "포스터 · SNS",
+              items: [
+                { src: "/works/booktalk/poster.webp", caption: "포스터 A2", frame: "plain", fit: "contain" },
+                { src: "/works/booktalk/sns.webp", caption: "SNS 1080×1080", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "jazz",
+        client: "개인 작업",
+        title: "재즈 트리오 공연 포스터 · 티켓",
+        period: "2026",
+        role: "디자인",
+        tools: "",
+        summary: "가상의 재즈 공연을 레코드판 그래픽과 굵은 한글 타이포로 포스터와 입장 티켓까지 만들었습니다.",
+        problem: "공연 포스터는 멀리서도 눈에 띄면서, 재즈 공연이라는 분위기가 한눈에 전해져야 했습니다.",
+        approach: "파랑과 주황 두 가지 색만 쓰고, 레코드판과 음량 막대를 단순한 도형으로 그려 리듬감을 냈습니다. 공연명은 아주 굵은 고딕을 세로로 쌓아 포스터의 중심으로 두고, 티켓도 같은 색과 서체로 맞췄습니다.",
+        result: "포스터 1종 (A2), 입장 티켓 1종",
+        note: "가상의 공연(미드나잇 블루)으로 만든 개인 작업입니다. 일정 · 장소 · 가격은 예시입니다.",
+        panels: 1,
+        images: {
+          main: "/works/jazz/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "포스터 · 티켓",
+              items: [
+                { src: "/works/jazz/poster.webp", caption: "포스터 A2", frame: "plain", fit: "contain" },
+                { src: "/works/jazz/ticket.webp", caption: "입장 티켓", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "recycle",
+        client: "개인 작업",
+        title: "분리배출 캠페인 카드뉴스",
+        period: "2026",
+        role: "디자인 · 일러스트",
+        tools: "",
+        summary: "가상 지자체의 분리배출 안내를 직접 그린 아이콘과 함께 카드뉴스 5장으로 만들었습니다.",
+        problem: "누구나 알 것 같지만 헷갈리는 분리배출 방법을, 글을 많이 읽지 않아도 이해되게 전해야 했습니다.",
+        approach: "표지 → 비우고 헹구기 → 종류별로 나누기 → 헷갈리는 것 → 마무리 순서로 한 장에 한 가지만 담았습니다. 페트병 · 캔 · 종이 같은 품목을 같은 선 굵기의 아이콘으로 직접 그려 글보다 그림이 먼저 보이게 했고, 공공 캠페인답게 밝은 초록과 노랑을 썼습니다.",
+        result: "카드뉴스 5장 (1080×1080), 품목 아이콘 6종",
+        note: "가상의 지자체(해온시)로 만든 개인 작업입니다. 안내 내용은 일반적인 분리배출 방법을 예시로 정리했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/recycle/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "카드뉴스 5장",
+              layout: "gallery",
+              items: [
+                { src: "/works/recycle/c1.webp", caption: "01", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c2.webp", caption: "02", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c3.webp", caption: "03", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c4.webp", caption: "04", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c5.webp", caption: "05", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "greeting",
+        client: "개인 작업",
+        title: "건축사무소 연하장 · 명함",
+        period: "2026",
+        role: "디자인",
+        tools: "",
+        summary: "가상의 건축사무소 연하장과 명함을 건물 선화와 금박 포인트를 쓴 미니멀한 스타일로 만들었습니다.",
+        problem: "건축사무소답게 단정하고 차분한 인상을 주면서도, 새해 인사의 따뜻함이 느껴져야 했습니다.",
+        approach: "연하장 앞면에는 얇은 선으로 그린 건물 입면을, 안쪽에는 인사말과 2027년 1월 달력을 넣어 받은 뒤에도 책상에 둘 수 있게 했습니다. 명함 앞면은 검은 바탕에 금박 로고, 뒷면은 같은 건물 선화로 맞췄고, 가는 명조와 넉넉한 여백으로 단정한 인상을 냈습니다.",
+        result: "연하장 1종 (앞 · 안쪽), 명함 1종 (앞 · 뒤)",
+        note: "가상의 회사(새벽빛 건축사사무소)로 만든 개인 작업입니다. 이름 · 연락처는 예시입니다.",
+        panels: 1,
+        images: {
+          main: "/works/greeting/main.webp",
+          ratio: 1800 / 1350,
+          frame: "plain",
+          pages: [
+            {
+              title: "연하장 · 명함",
+              items: [
+                { src: "/works/greeting/card.webp", caption: "연하장 앞면 · 안쪽 (달력)", frame: "plain", fit: "contain" },
+                { src: "/works/greeting/bizcard.webp", caption: "명함 앞면 (금박) · 뒷면", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "dental",
+        client: "개인 작업",
+        title: "치과 개원 3단 리플렛",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "새로 문을 여는 동네 치과의 3단 접지 리플렛을 바깥면과 안쪽면으로 만들었습니다.",
+        problem: "처음 오는 환자가 진료 시간, 위치, 진료 과목, 진료 순서를 리플렛 한 장에서 모두 찾을 수 있어야 했습니다.",
+        approach: "접었을 때 보이는 표지에는 밝은 진료실 사진과 한 줄 메시지만 두고, 펼치면 진료 과목 → 원장 소개 → 진료 순서로 읽히게 나눴습니다. 하늘색 한 가지 색과 선 아이콘으로 깨끗하고 차분한 병원 인상을 냈습니다.",
+        result: "3단 리플렛 1종 (A4, 바깥면 · 안쪽면)",
+        note: "가상의 병원(맑은숲치과)으로 만든 개인 작업입니다. 의료진 · 연락처 · 시간은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/dental/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "리플렛",
+              items: [
+                { src: "/works/dental/outside.webp", caption: "바깥면 (안날개 · 뒷면 · 표지)", frame: "plain", fit: "contain" },
+                { src: "/works/dental/inside.webp", caption: "안쪽면", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "academy",
+        client: "개인 작업",
+        title: "수학학원 모집 전단 · 현수막",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "겨울방학 특강을 알리는 수학학원 A4 전단과 가로 현수막을 원색과 굵은 서체로 만들었습니다.",
+        problem: "학원 전단은 길에서 받아 잠깐 보고 버려지기 쉬워서, 한눈에 무슨 학원인지와 연락처가 남아야 했습니다.",
+        approach: "노랑 · 빨강 · 파랑 원색과 둥글고 굵은 제목 서체로 시선을 먼저 잡고, 장점은 번호를 붙인 세 칸으로 줄였습니다. 아래쪽에는 전화번호와 할인 쿠폰을 크게 넣고, 현수막은 같은 제목과 전화번호만 남겼습니다.",
+        result: "전단 1종 (A4), 가로 현수막 1종",
+        note: "가상의 학원(오름수학학원)으로 만든 개인 작업입니다. 연락처 · 혜택은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/academy/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "전단 · 현수막",
+              items: [
+                { src: "/works/academy/flyer.webp", caption: "전단 A4", frame: "plain", fit: "contain" },
+                { src: "/works/academy/banner.webp", caption: "가로 현수막", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "winebar",
+        client: "개인 작업",
+        title: "와인바 메뉴판 · 테이블 카드",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "어두운 분위기의 와인바 메뉴판과 테이블 위에 세워 두는 추천 카드를 만들었습니다.",
+        problem: "어두운 조명 아래에서도 메뉴와 가격이 잘 읽히면서, 가게의 고급스러운 분위기를 살려야 했습니다.",
+        approach: "검정 바탕에 금색 포인트를 두고, 한글은 가는 세리프, 영문은 고전적인 이탤릭 세리프로 맞춰 고급스러운 분위기를 냈습니다. 와인마다 맛 설명을 영문 한 줄로 붙여 메뉴판이 잡지처럼 읽히게 했고, 테이블 카드는 사진을 크게 쓰고 오늘의 추천 세트만 담았습니다.",
+        result: "메뉴판 1종 (A4), 테이블 카드 1종",
+        note: "가상의 가게(녹턴)로 만든 개인 작업입니다. 메뉴 · 가격은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/winebar/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "메뉴판 · 카드",
+              items: [
+                { src: "/works/winebar/menu.webp", caption: "메뉴판 A4", frame: "plain", fit: "contain" },
+                { src: "/works/winebar/card.webp", caption: "테이블 카드", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "nail",
+        client: "개인 작업",
+        title: "네일숍 가격표 · SNS 이벤트",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "작은 네일숍의 매장용 가격표와 신상 컬러 SNS 이미지를 여백이 넓은 에디토리얼 스타일로 만들었습니다.",
+        problem: "가격 항목이 많아도 복잡해 보이지 않고, 동네 네일숍보다 한 단계 고급스러운 인상을 줘야 했습니다.",
+        approach: "연한 핑크 한 가지 색과 이탤릭 세리프 영문, 가는 한글 서체만 써서 잡지 화보처럼 정리했습니다. 사진은 크게, 가격표는 선 하나로만 나눠 여백을 살렸고, SNS 이미지도 같은 서체와 여백 규칙으로 맞췄습니다.",
+        result: "가격표 1종 (A4), SNS 이미지 1종 (1080×1350)",
+        note: "가상의 가게(몽글네일)로 만든 개인 작업입니다. 가격 · 이벤트는 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/nail/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "가격표 · SNS",
+              items: [
+                { src: "/works/nail/price.webp", caption: "가격표 A4", frame: "plain", fit: "contain" },
+                { src: "/works/nail/sns.webp", caption: "SNS 1080×1350", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "bakery",
+        client: "개인 작업",
+        title: "베이커리 스티커 · 쇼핑백",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "동네 빵집의 포장용 원형 스티커 5종과 쇼핑백 로고를 레트로 스타일로 만들었습니다.",
+        problem: "포장지에 붙이는 작은 스티커에서도 가게 이름과 분위기가 바로 느껴져야 했습니다.",
+        approach: "크루아상 모양을 단순한 도형으로 그려 로고로 쓰고, 갈색 · 노랑 · 크림 · 초록 네 가지 색으로 스티커를 나눴습니다. 한글은 굵고 둥근 레트로 서체, 영문은 손글씨 느낌의 스크립트 서체를 섞어 오래된 동네 빵집 분위기를 냈습니다.",
+        result: "원형 스티커 5종, 쇼핑백 로고",
+        note: "가상의 가게(밀빛)로 만든 개인 작업입니다. 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/bakery/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "스티커 · 쇼핑백",
+              items: [
+                { src: "/works/bakery/main.webp", caption: "스티커 5종 · 쇼핑백", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "makgeolli",
+        client: "개인 작업",
+        title: "온담 생막걸리 라벨",
+        period: "2026",
+        role: "기획 · AI 이미지 생성",
+        tools: "",
+        summary: "지역 양조장의 생막걸리 라벨을 매화와 한옥, 붓글씨로 전통적인 분위기에 맞춰 만들고 병에 붙인 모습까지 보여 주었습니다.",
+        problem: "전통주답게 보이면서도 낡아 보이지 않게, 젊은 사람도 집어 들고 싶은 라벨이어야 했습니다.",
+        approach: "붓글씨 제품명과 붉은 낙관, 매화 가지, 한옥 지붕과 먼 산을 한 장에 담아 전통주다운 분위기를 잡았습니다. 라벨을 단독으로 보여 주는 이미지와 실제 병에 붙인 연출 사진을 같은 톤으로 맞췄습니다.",
+        result: "라벨 1종, 병 연출 이미지",
+        note: "가상 브랜드(온담)로 만든 개인 작업입니다. 라벨과 병 이미지는 AI 이미지 생성으로 만들었습니다.",
+        panels: 1,
+        images: {
+          main: "/works/makgeolli/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "라벨 · 목업",
+              items: [
+                { src: "/works/makgeolli/label.webp", caption: "라벨", frame: "plain", fit: "contain" },
+                { src: "/works/makgeolli/bottle.webp", caption: "병 연출 이미지", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "pilates",
+        client: "개인 작업",
+        title: "필라테스 오픈 포스터 · 스토리",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "새로 여는 필라테스 스튜디오의 오픈 포스터와 SNS 스토리를 굵은 영문 타이포와 아치형 사진으로 만들었습니다.",
+        problem: "운동 시설 홍보물은 비슷한 사진이 많아서, 멀리서도 눈에 띄는 강한 인상이 필요했습니다.",
+        approach: "오프화이트 바탕에 검정과 주홍 두 가지 색만 쓰고, 사진은 아치 모양 틀에 넣어 스튜디오의 부드러운 분위기를 냈습니다. 굵은 영문 제목과 이탤릭 세리프를 섞어 리듬을 주고, 오픈 혜택 세 가지는 얇은 선으로 나눈 칸에 정리했습니다. 스토리는 같은 색을 반대로 써서 한 캠페인으로 보이게 했습니다.",
+        result: "포스터 1종 (A2), SNS 스토리 1종 (1080×1920)",
+        note: "가상의 스튜디오(코어앤플로)로 만든 개인 작업입니다. 일정 · 혜택은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/pilates/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "포스터 · 스토리",
+              items: [
+                { src: "/works/pilates/poster.webp", caption: "포스터 A2", frame: "plain", fit: "contain" },
+                { src: "/works/pilates/story.webp", caption: "스토리 1080×1920", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "pet",
+        client: "개인 작업",
+        title: "반려동물 간식 상세페이지",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "수제 강아지 간식을 860px 상세페이지로, 원료부터 상품 정보까지 요즘 펫 브랜드처럼 깔끔하게 만들었습니다.",
+        problem: "보호자가 가장 궁금해하는 원료와 안전성을, 귀여움보다 믿음이 먼저 가도록 전해야 했습니다.",
+        approach: "노란 색면과 큰 강아지 사진으로 시작하고, 제목은 기하학적인 한글 서체로 단정하게 잡았습니다. 장점은 번호와 선으로 나눈 목록으로, 상품 정보는 검정 바탕 표로 정리해 군더더기 없이 읽히게 했습니다.",
+        result: "상세페이지 1종 (860px)",
+        note: "가상의 상품으로 만든 개인 작업입니다. 원재료 · 급여량은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/pet/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "상세페이지",
+              items: [
+                { src: "/works/pet/page.webp", caption: "전체 보기 (860px)", frame: "plain", fit: "width" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "stay",
+        client: "개인 작업",
+        title: "펜션 여름 프로모션 배너 · 카드뉴스",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "숲속 독채 펜션의 여름 얼리버드 웹배너와 카드뉴스 3장을 시원한 톤으로 만들었습니다.",
+        problem: "성수기 전에 예약을 받아야 해서, 펜션의 매력과 할인 혜택을 짧게 전해야 했습니다.",
+        approach: "사진을 크게 쓰고 남색 그림자 위에 제목을 올려 시원하게 보이게 했습니다. 제목은 단정한 바탕체, 영문 포인트는 이탤릭 세리프로 휴양지 분위기를 냈고, 카드뉴스는 공간 → 바비큐 → 가격 순서로 나눠 마지막 장에서 할인 전후 가격을 비교해 보여 주었습니다.",
+        result: "웹배너 1종 (1920×720), 카드뉴스 3장 (1080×1080)",
+        note: "가상의 숙소(쉼표스테이)로 만든 개인 작업입니다. 가격 · 혜택은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/stay/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "웹배너",
+              items: [
+                { src: "/works/stay/banner.webp", caption: "PC 메인 배너 1920×720", frame: "plain", fit: "contain" },
+              ],
+            },
+            {
+              title: "카드뉴스 3장",
+              layout: "gallery",
+              items: [
+                { src: "/works/stay/c1.webp", caption: "01", frame: "plain", fit: "contain" },
+                { src: "/works/stay/c2.webp", caption: "02", frame: "plain", fit: "contain" },
+                { src: "/works/stay/c3.webp", caption: "03", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "apt",
+        client: "개인 작업",
+        title: "아파트 분양 신문 광고",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "가상의 아파트 분양 신문 광고를 고급스러운 어두운 톤으로 만들었습니다.",
+        problem: "신문 지면에서 다른 광고 사이에 묻히지 않으면서, 고급 주거단지라는 인상을 줘야 했습니다.",
+        approach: "어두운 남색 바탕과 금색 포인트로 무게감을 주고, 큰 명조 제목 아래 단지 정보를 짧게 두었습니다. 아래 띠에는 위치 · 규모 · 견본주택 · 문의를 칸으로 나눠 필요한 정보만 찾기 쉽게 했습니다.",
+        result: "신문 광고 1종 (5단 통)",
+        note: "가상의 단지(더 레지던스 해온)로 만든 개인 작업입니다. 단지 정보 · 연락처는 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/apt/cover.webp",
+          ratio: 1200 / 900,
+          frame: "plain",
+          pages: [
+            {
+              title: "신문 광고",
+              items: [
+                { src: "/works/apt/ad.webp", caption: "5단 통 광고", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "youtube",
+        client: "개인 작업",
+        title: "유튜브 썸네일 · 채널아트",
+        period: "2026",
+        role: "디자인 · AI 이미지 생성 후 보정",
+        tools: "",
+        summary: "농장 브이로그 채널을 가정해 영상 썸네일 6장과 채널 배너를 만들었습니다.",
+        problem: "썸네일은 작은 화면에서 1초 안에 내용이 읽혀야 하고, 영상이 쌓여도 같은 채널로 보여야 했습니다.",
+        approach: "굵은 제목 서체에 검은 외곽선과 노랑 · 주황 강조색을 공통으로 쓰고, 영상마다 핵심 단어 하나만 크게 키웠습니다. 사진 위 글자가 묻히지 않도록 어두운 그라데이션을 깔고, 오른쪽 아래에는 채널 로고를 같은 자리에 두었습니다. 채널 배너는 모든 기기에서 잘리지 않는 안전 영역 안에 채널명과 업로드 요일을 넣었습니다.",
+        result: "썸네일 6장 (1280×720), 채널 배너 1종 (2560×1440)",
+        note: "가상 채널(온밭 농장 일기)로 만든 개인 작업입니다. 사진은 AI 이미지 생성 후 보정했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/youtube/main.webp",
+          ratio: 2040 / 870,
+          frame: "plain",
+          pages: [
+            {
+              title: "썸네일 6장",
+              layout: "gallery",
+              items: [
+                { src: "/works/youtube/t1.webp", caption: "EP.12 수확 브이로그", frame: "plain", fit: "contain" },
+                { src: "/works/youtube/t2.webp", caption: "당도 측정", frame: "plain", fit: "contain" },
+                { src: "/works/youtube/t3.webp", caption: "맛탕 레시피", frame: "plain", fit: "contain" },
+                { src: "/works/youtube/t4.webp", caption: "블라인드 테스트", frame: "plain", fit: "contain" },
+                { src: "/works/youtube/t5.webp", caption: "포장 브이로그", frame: "plain", fit: "contain" },
+                { src: "/works/youtube/t6.webp", caption: "선물용 vs 가정용", frame: "plain", fit: "contain" },
+              ],
+            },
+            {
+              title: "채널 배너",
+              items: [{ src: "/works/youtube/art.webp", caption: "채널 배너 2560×1440", frame: "plain", fit: "contain" }],
+            },
+          ],
+        },
+      },
+      {
+        id: "onbat-pkg",
+        hidden: true,
+        client: "개인 작업",
+        title: "농산물 선물상자 패키지",
+        period: "2026",
+        role: "디자인 · 전개도",
+        tools: "",
+        summary: "꿀고구마 선물상자를 전개도부터 면별 디자인, 실제 상자 목업까지 만들었습니다.",
+        problem: "크라프트 골판지 상자는 인쇄 색이 탁하게 나오기 쉬워서, 적은 색으로도 선물다운 인상을 줘야 했습니다.",
+        approach: "진갈색 1도에 주황 별색 하나만 쓰는 2도 인쇄를 가정하고, 종이 색을 그대로 바탕으로 살렸습니다. 뚜껑에는 원형 로고와 고구마 패턴을, 앞면에는 상품명과 중량 · 원산지를, 옆면에는 상품 정보와 바코드를 나눠 배치했습니다. 전개도에는 칼선 · 접는 선 · 도련을 구분해 표시했습니다.",
+        result: "전개도 1종 (W300 × D210 × H96 mm), 상자 목업",
+        note: "가상 브랜드(온밭)로 만든 개인 작업입니다. 목업 사진은 AI 이미지 생성 후 디자인을 합성했습니다.",
+        panels: 1,
+        images: {
+          main: "/works/onbat-pkg/main.webp",
+          ratio: 1800 / 1200,
+          frame: "plain",
+          pages: [
+            {
+              title: "전개도 · 목업",
+              layout: "masonry",
+              items: [
+                { src: "/works/onbat-pkg/dieline.webp", caption: "전개도 (칼선 · 접는 선 · 도련)", frame: "plain", fit: "contain" },
+                { src: "/works/onbat-pkg/mockup.webp", caption: "상자 목업", frame: "plain", fit: "contain", col: 2 },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "event",
+        client: "개인 작업",
+        title: "축제 이벤트 랜딩 페이지",
+        period: "2026",
+        role: "디자인 · 퍼블리싱",
+        tools: "HTML · CSS · JavaScript, AI 코딩 도구 활용",
+        summary: "솔내 달빛 야행 축제의 반응형 랜딩 페이지를 디자인하고, 실제로 동작하는 웹페이지로 만들었습니다.",
+        problem: "축제 홍보물을 본 사람이 들어와서 일정 확인부터 사전 신청까지 한 페이지 안에서 끝낼 수 있어야 했고, 대부분 휴대폰으로 들어오는 상황이었습니다.",
+        approach: "홍보물과 같은 키비주얼 · 서체 · 색을 이어 쓰고, 첫 화면에 일시 · 장소와 개막까지 남은 시간을 두었습니다. 프로그램은 분류 탭으로 걸러 볼 수 있게, 신청 폼은 휴대폰 번호 자동 하이픈과 입력 확인을 넣었습니다. 모바일에서는 메뉴를 접고 카드를 한 줄로 바꿔 엄지로 쓰기 편하게 했습니다. 구조와 화면 설계는 직접 하고, 구현은 AI 코딩 도구로 빠르게 진행했습니다.",
+        result: "반응형 랜딩 페이지 1종 (PC · 모바일)",
+        note: "가상의 축제로 만든 개인 작업입니다. 신청 폼은 실제로 전송되지 않으며, 일정 · 장소는 예시입니다.",
+        link: { label: "페이지 바로 보기", url: "/event/index.html" },
+        panels: 1,
+        images: {
+          main: "/works/event/main.webp",
+          ratio: 1800 / 1200,
+          frame: "plain",
+          pages: [
+            {
+              title: "PC · 모바일",
+              layout: "pair",
+              items: [
+                { src: "/works/event/pc.webp", caption: "PC 1440px", frame: "plain", fit: "width" },
+                { src: "/works/event/mo.webp", caption: "모바일 390px", frame: "plain", fit: "width" },
+              ],
+            },
+          ],
+        },
+      },
+      {
         id: "freelance",
+        hidden: true,
+        client: "외주",
         title: "프리랜서 작업",
         period: "",
         role: "디자인 · AI 이미지 생성 후 보정",
@@ -269,6 +1166,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: "kac-dashboard",
+        project: "utm",
         client: "KAC UTM",
         title: "관리자 대시보드 리디자인",
         period: "",
@@ -284,6 +1182,25 @@ export const CHAPTERS: Chapter[] = [
           compare: { before: "/works/kac-dashboard/compare-before.webp", after: "/works/kac-dashboard/compare-after.webp" },
         },
       },
+      {
+        id: "kac-leaflet",
+        project: "utm",
+        client: "KAC UTM",
+        title: "KAC UTM 영문 리플렛",
+        period: "",
+        role: "디자인",
+        tools: "",
+        summary: "한국공항공사 UTM 통합 플랫폼을 소개하는 영문 3단 리플렛을 디자인했습니다.",
+        problem: "",
+        approach: "바깥면에는 표지와 주요 서비스, 문의처를, 안쪽에는 시스템 소개와 통합 플랫폼 화면, 운영 기능, 모니터링 기능을 나눠 배치했습니다.",
+        result: "영문 3단 리플렛 1종",
+        panels: 1,
+        images: {
+          main: "/works/print/leaflet-kac.webp",
+          ratio: 900 / 1278,
+          frame: "plain",
+        },
+      },
     ],
   },
   {
@@ -295,7 +1212,83 @@ export const CHAPTERS: Chapter[] = [
     desc: "대상에 맞춰 메시지를 정리하고,\n복잡한 내용을 한 장의 그림으로 설득하는 단계.",
     works: [
       {
+        id: "utm-final",
+        client: "PAL Networks",
+        title: "국가 UTM 전담운영사업자 최종발표",
+        period: "2026 · 25p",
+        role: "발표자료 전체 디자인",
+        tools: "PowerPoint",
+        summary: "드론교통관리(UTM) 전담운영사업자 선정 기준 연구의 최종발표 자료 25장을 디자인했습니다.",
+        problem: "운영 구조, 평가 기준, 지정 절차처럼 글이 많은 연구 내용을 발표 시간 안에 이해시켜야 했습니다.",
+        approach: "장마다 핵심 구조를 다이어그램·아이콘·카드로 바꾸고, 밝은 바탕에 남색 포인트와 아이소메트릭 일러스트로 전체 톤을 맞췄습니다.",
+        result: "최종발표 자료 25장 (16:9)",
+        note: "제안·발표 자료라 외부 공유가 어려워 본문 텍스트는 블러 처리했습니다.",
+        featured: {},
+        panels: 2,
+        images: {
+          main: "/works/utm-final/s01.webp",
+          ratio: 16 / 9,
+          frame: "doc",
+          pages: [
+            {
+              title: "표지 · 구성",
+              items: [
+                { src: "/works/utm-final/s02.webp", caption: "자격요건 및 선정기준 한눈에 보기", frame: "plain", fit: "contain" },
+                { src: "/works/utm-final/s03.webp", caption: "목차", frame: "plain", fit: "contain" },
+                { src: "/works/utm-final/s04.webp", caption: "장 표지", frame: "plain", fit: "contain" },
+              ],
+            },
+            {
+              title: "핵심 장면",
+              items: [
+                { src: "/works/utm-final/s06.webp", caption: "글로벌 벤치마킹", frame: "plain", fit: "contain" },
+                { src: "/works/utm-final/s08.webp", caption: "전담운영체계 3대 안 비교", frame: "plain", fit: "contain" },
+                { src: "/works/utm-final/s13.webp", caption: "평가 배점 체계", frame: "plain", fit: "contain" },
+                { src: "/works/utm-final/s15.webp", caption: "지정 절차 및 사후 관리", frame: "plain", fit: "contain" },
+                { src: "/works/utm-final/s19.webp", caption: "비행계획 처리 절차", frame: "plain", fit: "contain" },
+                { src: "/works/utm-final/s20.webp", caption: "보안 표준 가이드라인", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        id: "swim",
+        client: "PAL Networks",
+        title: "SWIM 연계 ADS-B 게이트웨이 기술개발 발표자료",
+        period: "2026 · 23p",
+        role: "발표자료 전체 디자인",
+        tools: "PowerPoint",
+        summary: "항공감시 데이터 통합 게이트웨이 국산화 기술개발 과제의 발표자료 23장을 디자인했습니다.",
+        problem: "장비, 데이터 흐름, 성능 목표처럼 전문적인 기술 내용을 평가위원이 빠르게 따라갈 수 있어야 했습니다.",
+        approach: "장 표지에 큰 번호를 두어 흐름을 나누고, 시스템 구성은 원형 다이어그램으로, 목표와 단계는 카드로 정리해 남색 한 가지 톤으로 묶었습니다.",
+        result: "발표자료 23장 (16:9)",
+        note: "제안·발표 자료라 외부 공유가 어려워 본문 텍스트는 블러 처리했습니다.",
+        panels: 2,
+        images: {
+          main: "/works/swim/s01.webp",
+          ratio: 16 / 9,
+          frame: "doc",
+          pages: [
+            {
+              title: "핵심 장면",
+              items: [
+                { src: "/works/swim/s02.webp", caption: "목차", frame: "plain", fit: "contain" },
+                { src: "/works/swim/s03.webp", caption: "장 표지", frame: "plain", fit: "contain" },
+                { src: "/works/swim/s05.webp", caption: "현장 문제와 해결 방안", frame: "plain", fit: "contain" },
+                { src: "/works/swim/s07.webp", caption: "통합 게이트웨이 시스템 구성도", frame: "plain", fit: "contain" },
+                { src: "/works/swim/s09.webp", caption: "운용 신뢰성 목표", frame: "plain", fit: "contain" },
+                { src: "/works/swim/s12.webp", caption: "추진 체계 및 역할 분담", frame: "plain", fit: "contain" },
+                { src: "/works/swim/s14.webp", caption: "단계별 확산 전략", frame: "plain", fit: "contain" },
+                { src: "/works/swim/s15.webp", caption: "해외 진출", frame: "plain", fit: "contain" },
+              ],
+            },
+          ],
+        },
+      },
+      {
         id: "kazakhstan",
+        project: "utm",
         client: "KAC",
         title: "카자흐스탄 UTM/UATM 개발 제안 요약서",
         period: "2026 · 51p · 영문",
@@ -335,6 +1328,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: "kuam-gc",
+        project: "utm",
         client: "KAC 컨소시엄",
         title: "K-UAM GC 제안서 · 발표자료",
         featured: { pages: [1] },
@@ -434,6 +1428,7 @@ export const CHAPTERS: Chapter[] = [
     works: [
       {
         id: "kac-main",
+        project: "utm",
         client: "KAC UTM",
         title: "로그인 후 메인화면 개편",
         featured: {},
@@ -474,6 +1469,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: "kac-delivery",
+        project: "utm",
         client: "KAC UTM",
         title: "배송 솔루션",
         period: "2026",
@@ -504,6 +1500,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: "cju",
+        hidden: true,
         client: "청주대학교",
         title: "항공우주 부트캠프사업단 홈페이지",
         period: "2025",
@@ -562,7 +1559,7 @@ export type Panel =
 
 /** 화면에 보이는 순서: 대표작 먼저, 나머지는 데이터 순서대로 */
 export const displayOrder = (chapter: Chapter) => {
-  const idx = chapter.works.map((_, i) => i);
+  const idx = chapter.works.map((_, i) => i).filter((i) => !chapter.works[i].hidden);
   return [...idx.filter((i) => chapter.works[i].featured), ...idx.filter((i) => !chapter.works[i].featured)];
 };
 

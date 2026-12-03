@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>솔내 달빛 야행 2027</title>
+<meta name="description" content="등불 따라 걷는 한옥마을의 가을밤, 솔내 달빛 야행 (포트폴리오용 가상 행사 페이지)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap">
+<style>
+/* ── 기본 ─────────────────────────────── */
+@font-face{font-family:Pretendard;src:url(./fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Pretendard;src:url(./fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Pretendard;src:url(./fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Pretendard;src:url(./fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --night:#16133A; --night-2:#211C55; --night-3:#2C2670;
+  --gold:#F6C453; --gold-2:#FBE2A0; --peach:#F29A6B;
+  --paper:#FFF7E6; --muted:rgba(255,247,230,.68); --line:rgba(251,226,160,.22);
+  --max:1160px; --gutter:clamp(20px,5vw,40px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--night);color:var(--paper);font-family:Pretendard,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sm{font-family:"Song Myung",serif;font-weight:400}
+.wrap{width:min(var(--max),100% - var(--gutter)*2);margin-inline:auto}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.32em;color:var(--gold)}
+.h2{margin-top:12px;font-family:"Song Myung",serif;font-size:clamp(34px,5vw,56px);line-height:1.15}
+.lead{margin-top:16px;color:var(--muted);font-size:clamp(15px,1.6vw,17px)}
+section{padding:clamp(72px,10vw,120px) 0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;background:var(--gold);color:var(--night);font-weight:700;transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(246,196,83,.7)}
+.btn--ghost{background:transparent;color:var(--gold-2);border:1.5px solid rgba(251,226,160,.6)}
+.btn--ghost:hover{box-shadow:none;background:rgba(251,226,160,.08)}
+
+/* ── 헤더 ─────────────────────────────── */
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s ease,backdrop-filter .3s ease}
+.hd.is-solid{background:rgba(22,19,58,.82);backdrop-filter:blur(10px)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.hd__logo{font-family:"Song Myung";font-size:24px}
+.hd__nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.hd__nav a{opacity:.8;transition:opacity .2s}
+.hd__nav a:hover{opacity:1}
+.hd__cta{height:40px;padding:0 18px;font-size:14px}
+.hd__menu{display:none;width:40px;height:40px;border-radius:10px;position:relative}
+.hd__menu span,.hd__menu::before,.hd__menu::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:var(--paper);transition:transform .25s,opacity .25s}
+.hd__menu span{top:19px}.hd__menu::before{top:12px}.hd__menu::after{top:26px}
+.hd.is-open .hd__menu span{opacity:0}
+.hd.is-open .hd__menu::before{transform:translateY(7px) rotate(45deg)}
+.hd.is-open .hd__menu::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* ── 히어로 ───────────────────────────── */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero__bg{position:absolute;inset:0}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,19,58,.92) 0%,rgba(22,19,58,.55) 50%,rgba(22,19,58,.1) 100%),linear-gradient(0deg,var(--night) 0%,transparent 30%)}
+.hero__t{position:relative;max-width:620px}
+.hero h1{margin-top:18px;font-family:"Song Myung";font-size:clamp(64px,11vw,132px);line-height:.98;text-shadow:0 0 40px rgba(246,196,83,.35)}
+.hero h1 span{display:block;font-size:.42em;letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+.hero__sub{margin-top:22px;font-size:clamp(17px,2vw,21px);color:var(--muted)}
+.hero__info{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600}
+.hero__info li{list-style:none;display:flex;align-items:center;gap:8px}
+.hero__info li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero__btns{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.dday{position:absolute;right:var(--gutter);bottom:72px;display:flex;gap:10px;z-index:2}
+.dday div{width:84px;padding:14px 0;border-radius:16px;background:rgba(22,19,58,.6);border:1px solid var(--line);backdrop-filter:blur(8px);text-align:center}
+.dday b{display:block;font-family:"Song Myung";font-size:34px;line-height:1;color:var(--gold-2)}
+.dday small{display:block;margin-top:6px;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+
+/* ── 소개 ─────────────────────────────── */
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.about__img{position:relative;border-radius:200px 200px 24px 24px;overflow:hidden;aspect-ratio:3/4}
+.about__img img{width:100%;height:100%;object-fit:cover}
+.stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.stats div{padding:20px 0 0}
+.stats b{display:block;font-family:"Song Myung";font-size:clamp(32px,4vw,44px);color:var(--gold-2);line-height:1}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+
+/* ── 프로그램 ─────────────────────────── */
+.program{background:var(--night-2)}
+.tabs{margin-top:36px;display:flex;flex-wrap:wrap;gap:8px}
+.tab{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--muted);transition:all .25s}
+.tab:hover{color:var(--paper)}
+.tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.cards{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;padding:28px 24px 26px;border-radius:24px;background:var(--night-3);border:1px solid var(--line);transition:transform .3s ease,border-color .3s ease,opacity .3s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(251,226,160,.5)}
+.card.is-hidden{display:none}
+.card__ic{width:96px;height:96px;margin-bottom:18px;border-radius:50%;background:var(--paper) url(./img/stickers.webp) no-repeat;background-size:300%}
+.card__tag{display:inline-block;padding:4px 10px;border-radius:6px;background:rgba(246,196,83,.14);color:var(--gold);font-size:12px;font-weight:700}
+.card h3{margin-top:10px;font-family:"Song Myung";font-size:26px;line-height:1.25}
+.card p{margin-top:8px;font-size:14px;color:var(--muted)}
+.card__meta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--gold-2)}
+
+/* ── 일정 ─────────────────────────────── */
+.days{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.day{border-radius:24px;border:1px solid var(--line);overflow:hidden}
+.day__hd{display:flex;align-items:baseline;justify-content:space-between;padding:22px 24px;background:rgba(251,226,160,.06)}
+.day__hd b{font-family:"Song Myung";font-size:30px}
+.day__hd span{font-size:14px;color:var(--gold)}
+.day ol{list-style:none;padding:10px 24px 22px}
+.day li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.day li:last-child{border-bottom:0}
+.day time{font-weight:700;color:var(--gold-2)}
+
+/* ── 신청 ─────────────────────────────── */
+.apply{position:relative;overflow:hidden}
+.apply__bg{position:absolute;inset:0;opacity:.28}
+.apply__bg img{width:100%;height:100%;object-fit:cover}
+.apply__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),transparent 30%,transparent 70%,var(--night))}
+.apply .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.form{padding:clamp(24px,4vw,40px);border-radius:28px;background:rgba(22,19,58,.82);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.field{display:block;margin-bottom:16px}
+.field span{display:block;margin-bottom:8px;font-size:14px;font-weight:600}
+.field input,.field select{width:100%;height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,247,230,.06);color:var(--paper);font:inherit;font-size:16px;transition:border-color .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold)}
+.field select option{color:#111}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0 22px;font-size:13px;color:var(--muted)}
+.chk input{margin-top:4px;accent-color:var(--gold)}
+.form .btn{width:100%;justify-content:center}
+.err{min-height:20px;margin-top:-8px;margin-bottom:8px;font-size:13px;color:var(--peach)}
+
+/* ── 오시는 길 · FAQ ─────────────────── */
+.way .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,64px)}
+.map{position:relative;margin-top:28px;aspect-ratio:4/3;border-radius:24px;background:var(--night-2);overflow:hidden;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.way__list{margin-top:20px;list-style:none}
+.way__list li{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.way__list b{color:var(--gold)}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;font-weight:400;color:var(--gold);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 20px;color:var(--muted);font-size:15px}
+
+/* ── 푸터 ─────────────────────────────── */
+.ft{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* ── 토스트 · 등장 애니메이션 ─────────── */
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,20px);padding:16px 24px;border-radius:16px;background:var(--paper);color:var(--night);font-weight:600;box-shadow:0 20px 40px -10px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ── 반응형 ───────────────────────────── */
+@media (max-width:1024px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .days{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .hd__nav,.hd__cta{display:none}
+  .hd__menu{display:block}
+  .hd.is-open{background:var(--night)}
+  .hd.is-open .hd__nav{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--gutter) 24px;background:var(--night);border-bottom:1px solid var(--line)}
+  .hd.is-open .hd__nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;opacity:1}
+  .hero{align-items:flex-end;padding-bottom:170px}
+  .hero__bg::after{background:linear-gradient(0deg,var(--night) 10%,rgba(22,19,58,.55) 60%,rgba(22,19,58,.2))}
+  .dday{left:var(--gutter);right:auto;bottom:40px}
+  .dday div{width:68px;padding:10px 0}
+  .dday b{font-size:26px}
+  .about .wrap,.apply .wrap,.way .wrap{grid-template-columns:1fr}
+  .about__img{max-width:420px;aspect-ratio:4/5}
+  .cards{grid-template-columns:1fr}
+  .card{display:grid;grid-template-columns:72px 1fr;column-gap:16px;padding:20px}
+  .card__ic{width:72px;height:72px;margin:0;grid-row:span 4}
+  .card h3{font-size:22px;margin-top:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="hd__logo" href="#top">달빛 야행</a>
+    <nav class="hd__nav" id="nav" aria-label="주요 메뉴">
+      <a href="#about">축제 소개</a><a href="#program">프로그램</a><a href="#schedule">일정</a><a href="#way">오시는 길</a>
+    </nav>
+    <a class="btn hd__cta" href="#apply">소원 등 신청</a>
+    <button class="hd__menu" id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__bg"><img src="./img/hero.webp" alt="달빛 아래 등불이 늘어선 한옥마을 일러스트"></div>
+    <div class="wrap">
+      <div class="hero__t">
+        <p class="eyebrow">2027 SOLNAE MOONLIGHT WALK</p>
+        <h1><span>솔내</span>달빛 야행</h1>
+        <p class="hero__sub">등불 따라 걷는 한옥마을의 가을밤</p>
+        <ul class="hero__info"><li>2027. 10. 1 (금) – 10. 3 (일)</li><li>매일 18:00 – 22:00</li><li>솔내 한옥마을 일원</li></ul>
+        <div class="hero__btns"><a class="btn" href="#apply">소원 등 사전 신청 →</a><a class="btn btn--ghost" href="#program">프로그램 보기</a></div>
+      </div>
+    </div>
+    <div class="dday" id="dday" aria-label="개막까지 남은 시간">
+      <div><b data-k="d">00</b><small>DAYS</small></div><div><b data-k="h">00</b><small>HOURS</small></div><div><b data-k="m">00</b><small>MIN</small></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">ABOUT</p>
+        <h2 class="h2">밤이 되면<br>마을이 등불로 이어집니다</h2>
+        <p class="lead">해가 지면 한옥마을 골목마다 등불이 켜지고, 달빛연못 위로 소원 등이 떠오릅니다. 사흘 동안 열리는 밤 산책길에서 음악과 장터, 손으로 만드는 등불을 만나 보세요.</p>
+        <div class="stats"><div><b>3일</b><span>10월 1일 – 3일</span></div><div><b>1,200개</b><span>골목을 밝히는 등불</span></div><div><b>4가지</b><span>체험 프로그램</span></div></div>
+      </div>
+      <div class="about__img reveal"><img src="./img/poster.webp" alt="연못 위 다리를 따라 등불이 이어진 축제 일러스트" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="program" id="program">
+    <div class="wrap">
+      <p class="eyebrow reveal">PROGRAM</p>
+      <h2 class="h2 reveal">무엇을 할 수 있나요</h2>
+      <div class="tabs reveal" role="tablist" aria-label="프로그램 분류">
+        <button class="tab" role="tab" aria-selected="true" data-f="all">전체</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="make">체험</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="show">공연</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="market">장터</button>
+      </div>
+      <div class="cards" id="cards">
+        <article class="card reveal" data-c="make"><div class="card__ic" style="background-position:0 0"></div><span class="card__tag">체험 · 사전 신청</span><h3>등불 만들기</h3><p>한지와 대나무로 나만의 작은 등을 만들어 가져갑니다.</p><p class="card__meta">매일 18:30 · 19:30 · 회당 20명</p></article>
+        <article class="card reveal" data-c="show"><div class="card__ic" style="background-position:50% 0"></div><span class="card__tag">공연</span><h3>달빛 음악회</h3><p>연못가 야외무대에서 국악과 어쿠스틱 공연이 이어집니다.</p><p class="card__meta">매일 20:00 · 달빛연못 무대</p></article>
+        <article class="card reveal" data-c="market"><div class="card__ic" style="background-position:100% 50%"></div><span class="card__tag">장터</span><h3>야간 장터</h3><p>지역 농가와 공방이 여는 먹거리 · 수공예 장터입니다.</p><p class="card__meta">매일 18:00 – 22:00 · 마을 입구</p></article>
+        <article class="card reveal" data-c="make"><div class="card__ic" style="background-position:0 100%"></div><span class="card__tag">체험 · 사전 신청</span><h3>소원 등 띄우기</h3><p>소원을 적은 등을 연못 위에 띄워 보내는 마지막 순서입니다.</p><p class="card__meta">매일 21:00 · 달빛연못</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap">
+      <p class="eyebrow reveal">SCHEDULE</p>
+      <h2 class="h2 reveal">사흘 동안의 일정</h2>
+      <div class="days">
+        <div class="day reveal"><div class="day__hd"><b>10. 1</b><span>금 · 개막</span></div><ol><li><time>18:00</time>등불 점등식</li><li><time>18:30</time>등불 만들기 1회차</li><li><time>20:00</time>개막 음악회</li><li><time>21:00</time>소원 등 띄우기</li></ol></div>
+        <div class="day reveal"><div class="day__hd"><b>10. 2</b><span>토</span></div><ol><li><time>18:00</time>야간 장터 오픈</li><li><time>19:30</time>등불 만들기 2회차</li><li><time>20:00</time>달빛 음악회</li><li><time>21:00</time>소원 등 띄우기</li></ol></div>
+        <div class="day reveal"><div class="day__hd"><b>10. 3</b><span>일 · 폐막</span></div><ol><li><time>18:00</time>야간 장터</li><li><time>19:30</time>등불 만들기 3회차</li><li><time>20:00</time>폐막 음악회</li><li><time>21:30</time>마지막 소원 등</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="apply" id="apply">
+    <div class="apply__bg"><img src="./img/crowd.webp" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">PRE-REGISTRATION</p>
+        <h2 class="h2">소원 등과 체험은<br>미리 신청해 주세요</h2>
+        <p class="lead">하루 선착순 300명까지 신청을 받습니다. 신청 내역은 문자로 보내 드리며, 현장에서 이름만 말씀해 주시면 됩니다.</p>
+      </div>
+      <form class="form reveal" id="form" novalidate>
+        <label class="field"><span>이름</span><input name="name" autocomplete="name" placeholder="홍길동" required></label>
+        <label class="field"><span>휴대폰 번호</span><input name="tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" required></label>
+        <label class="field"><span>참여 날짜</span><select name="day" required><option value="">날짜를 고르세요</option><option>10월 1일 (금)</option><option>10월 2일 (토)</option><option>10월 3일 (일)</option></select></label>
+        <label class="field"><span>프로그램</span><select name="prog" required><option value="">프로그램을 고르세요</option><option>소원 등 띄우기</option><option>등불 만들기</option><option>둘 다</option></select></label>
+        <label class="chk"><input type="checkbox" name="agree" required>신청 안내 문자 발송을 위한 개인정보 수집에 동의합니다.</label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit">신청하기</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="way" id="way">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">LOCATION</p>
+        <h2 class="h2">오시는 길</h2>
+        <div class="map" aria-label="행사장 약도">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <path d="M-10 210 C80 190 140 230 220 200 S350 150 410 170" stroke="rgba(251,226,160,.25)" stroke-width="18" fill="none"/>
+            <path d="M120 -10 L150 310" stroke="rgba(251,226,160,.18)" stroke-width="12"/>
+            <ellipse cx="270" cy="110" rx="70" ry="38" fill="rgba(120,140,255,.25)"/>
+            <text x="270" y="114" text-anchor="middle" fill="#FBE2A0" font-size="12" font-family="Pretendard">달빛연못</text>
+            <g fill="#F6C453"><circle cx="210" cy="150" r="9"/></g>
+            <text x="224" y="164" fill="#FFF7E6" font-size="13" font-weight="700" font-family="Pretendard">행사장</text>
+            <rect x="96" y="232" width="56" height="26" rx="6" fill="#2C2670" stroke="rgba(251,226,160,.4)"/>
+            <text x="124" y="249" text-anchor="middle" fill="#FFF7E6" font-size="11" font-family="Pretendard">솔내역</text>
+            <path d="M140 232 C170 200 190 175 205 158" stroke="#F6C453" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+          </svg>
+        </div>
+        <ul class="way__list"><li><b>주소</b>솔내시 한옥마을길 일원</li><li><b>대중교통</b>솔내역 2번 출구에서 걸어서 10분</li><li><b>주차</b>임시 주차장 운영 (한옥마을 공영주차장)</li></ul>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2">자주 묻는 질문</h2>
+        <div class="faq">
+          <details><summary>입장료가 있나요?</summary><p>축제 입장은 무료입니다. 등불 만들기만 재료비 5,000원이 있습니다.</p></details>
+          <details><summary>비가 오면 어떻게 되나요?</summary><p>우천 시 공연은 한옥마을 실내 강당으로 옮기고, 소원 등 띄우기는 취소될 수 있습니다. 변경 사항은 신청하신 번호로 문자로 알려 드립니다.</p></details>
+          <details><summary>반려동물과 함께 가도 되나요?</summary><p>목줄을 한 반려동물은 함께 걸으실 수 있습니다. 공연장 객석과 체험 부스 안에는 들어올 수 없습니다.</p></details>
+          <details><summary>사전 신청을 못 했는데 현장에서 참여할 수 있나요?</summary><p>남은 자리가 있으면 현장 접수가 가능합니다. 매일 17:30부터 마을 입구 안내소에서 받습니다.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap"><p>주최 솔내시 · 주관 솔내문화재단 · 문의 000-000-0000</p><p>포트폴리오용 가상 행사 페이지입니다. 축제명 · 일정 · 장소는 모두 예시입니다.</p></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  // 헤더: 스크롤하면 배경 생김, 모바일 메뉴 열고 닫기
+  const hd = document.getElementById("hd");
+  const menu = document.getElementById("menu");
+  const onScroll = () => hd.classList.toggle("is-solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  menu.addEventListener("click", () => {
+    const open = hd.classList.toggle("is-open");
+    menu.setAttribute("aria-expanded", open);
+  });
+  document.querySelectorAll(".hd__nav a").forEach((a) =>
+    a.addEventListener("click", () => {
+      hd.classList.remove("is-open");
+      menu.setAttribute("aria-expanded", false);
+    })
+  );
+
+  // 개막까지 남은 시간
+  const open = new Date("2027-10-01T18:00:00+09:00").getTime();
+  const el = (k) => document.querySelector(`#dday [data-k="${k}"]`);
+  const tick = () => {
+    let s = Math.max(0, Math.floor((open - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const m = Math.floor(s / 60);
+    el("d").textContent = String(d).padStart(2, "0");
+    el("h").textContent = String(h).padStart(2, "0");
+    el("m").textContent = String(m).padStart(2, "0");
+  };
+  tick();
+  setInterval(tick, 30000);
+
+  // 프로그램 분류 탭
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach((t) =>
+    t.addEventListener("click", () => {
+      tabs.forEach((x) => x.setAttribute("aria-selected", x === t));
+      document.querySelectorAll("#cards .card").forEach((c) =>
+        c.classList.toggle("is-hidden", t.dataset.f !== "all" && c.dataset.c !== t.dataset.f)
+      );
+    })
+  );
+
+  // 화면에 들어오면 서서히 나타남
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("is-in"), io.unobserve(e.target))),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
+
+  // 신청 폼: 간단한 확인 후 안내 (실제 전송 없음)
+  const form = document.getElementById("form");
+  const err = document.getElementById("err");
+  const toast = document.getElementById("toast");
+  const tel = form.tel;
+  tel.addEventListener("input", () => {
+    const d = tel.value.replace(/\D/g, "").slice(0, 11);
+    tel.value = d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = form.elements;
+    if (!f.name.value.trim()) return (err.textContent = "이름을 적어 주세요.");
+    if (!/^01\d-\d{3,4}-\d{4}$/.test(f.tel.value)) return (err.textContent = "휴대폰 번호를 확인해 주세요.");
+    if (!f.day.value || !f.prog.value) return (err.textContent = "날짜와 프로그램을 골라 주세요.");
+    if (!f.agree.checked) return (err.textContent = "개인정보 수집에 동의해 주세요.");
+    err.textContent = "";
+    toast.textContent = `${f.name.value.trim()}님, ${f.day.value} ${f.prog.value} 신청이 접수되었어요.`;
+    toast.classList.add("is-on");
+    setTimeout(() => toast.classList.remove("is-on"), 3200);
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

@@ -2,20 +2,9 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="robots" content="noindex" />
     <title>Kim Jieun | Design Portfolio</title>
-    <script>
-      // 시스템 설정(라이트/다크)으로 테마를 먼저 정해 깜빡임 방지
-      (function () {
-        document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      })();
-    </script>
+    <script>location.replace("/" + location.hash);</script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/v2/main.tsx"></script>
-  </body>
+  <body></body>
 </html>

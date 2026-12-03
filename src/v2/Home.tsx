@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { ARCHIVE, COMPANIES } from "../data/archive";
 import { EMAIL, FACTS, TOOLS } from "../data/profile";
-import { FILTERS, ITEMS, isContain, thumbOf, year } from "./data";
+import Card from "./Card";
+import GroupHead from "./GroupHead";
+import { GROUPS, SHOW, groupItems } from "./data";
 
 type Props = { section: string };
 
 function Home({ section }: Props) {
-  const [filter, setFilter] = useState("all");
-  const list = filter === "all" ? ITEMS : ITEMS.filter((x) => x.chapter === filter);
 
   // #/about 처럼 들어오면 해당 위치로, 아니면 맨 위로
   useEffect(() => {
@@ -43,41 +43,29 @@ function Home({ section }: Props) {
       <section className="v2-work v2-wrap" id="work">
         <div className="v2-sec-head">
           <h2>Selected Work</h2>
-          <div className="v2-filter" role="tablist" aria-label="작업 분류">
-            {FILTERS.map((f) => {
-              const n = f.id === "all" ? ITEMS.length : ITEMS.filter((x) => x.chapter === f.id).length;
-              return (
-                <button type="button" role="tab" aria-selected={filter === f.id} key={f.id} className={filter === f.id ? "is-on" : undefined} onClick={() => setFilter(f.id)}>
-                  {f.label} <span>{n}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
-
-        <ul className="v2-grid">
-          {list.map(({ work, chapterText, token }) => {
-            const thumb = thumbOf(work);
-            return (
-              <li key={work.id}>
-                <a className="v2-card" href={`#/work/${work.id}`} style={{ "--kw": `var(${token})` } as React.CSSProperties}>
-                  <span className={`v2-card__thumb${isContain(work) ? " is-contain" : ""}`}>
-                    {thumb && <img src={thumb} alt="" loading="lazy" decoding="async" />}
-                  </span>
-                  <span className="v2-card__meta">
-                    <span className="v2-card__cat">{chapterText}</span>
-                    {work.client && <span className="v2-card__client">{work.client}</span>}
-                    {year(work) && <span className="v2-card__year">{year(work)}</span>}
-                  </span>
-                  <span className="v2-card__title">
-                    {work.title} <i aria-hidden="true">→</i>
-                  </span>
-                  <span className="v2-card__sum">{work.summary}</span>
+        {GROUPS.map((g) => {
+          const items = groupItems(g);
+          const n = g.show ?? SHOW;
+          const more = items.length - n;
+          return (
+            <section className="v2-group" key={g.id} id={`g-${g.id}`} aria-label={g.title}>
+              <GroupHead g={g} />
+              <ul className="v2-grid">
+                {items.slice(0, n).map((it) => (
+                  <li key={it.work.id}>
+                    <Card item={it} />
+                  </li>
+                ))}
+              </ul>
+              {more > 0 && (
+                <a className="v2-group__more" href={`#/group/${g.id}`}>
+                  {g.title} 작업 {more}개 더 보기 <span aria-hidden="true">→</span>
                 </a>
-              </li>
-            );
-          })}
-        </ul>
+              )}
+            </section>
+          );
+        })}
       </section>
 
       <section className="v2-about v2-wrap" id="about">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./Sound.css";
+import { isXmas } from "../../lib/season";
 
 // 배경 음악: 기본값은 켜짐. 브라우저가 소리 있는 자동 재생을 막으면 첫 클릭·키 입력 때 시작
 // 사용자가 끈 경우에는 그 선택을 기억해 다음 방문에도 꺼진 상태로 시작
@@ -20,7 +21,7 @@ function Sound() {
 
   const get = () => {
     if (!audio.current) {
-      audio.current = new Audio("/audio/bgm.mp3");
+      audio.current = new Audio(isXmas ? "/audio/carol.mp3" : "/audio/bgm.mp3");
       audio.current.loop = true;
       audio.current.volume = 0;
     }

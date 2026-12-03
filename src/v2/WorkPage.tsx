@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import type { Detail } from "../data/chapters";
-import { ITEMS, isContain, thumbOf } from "./data";
+import { ITEMS, groupOf, isContain, thumbOf } from "./data";
 
 type Props = { id: string };
 
@@ -19,6 +19,7 @@ function WorkPage({ id }: Props) {
     );
 
   const { work: w, chapterText, token } = ITEMS[idx];
+  const grp = groupOf(w.id);
   const img = w.images;
   const prev = ITEMS[(idx - 1 + ITEMS.length) % ITEMS.length];
   const next = ITEMS[(idx + 1) % ITEMS.length];
@@ -49,6 +50,11 @@ function WorkPage({ id }: Props) {
           <p className="v2-ph__tags">
             <span>{chapterText}</span>
             {w.client && <span>{w.client}</span>}
+            {grp && (
+              <a className="v2-ph__proj" href={`#/group/${grp.id}`}>
+                {grp.title} 작업 모두 보기 <i aria-hidden="true">→</i>
+              </a>
+            )}
           </p>
           <h1 className="v2-ph__title">{w.title}</h1>
           <p className="v2-ph__sum">{w.summary}</p>
@@ -74,16 +80,22 @@ function WorkPage({ id }: Props) {
               <dd>{w.result}</dd>
             </div>
           </dl>
-          <div className="v2-ph__story">
-            <div>
-              <h2>상황</h2>
-              <p>{w.problem}</p>
+          {(w.problem || w.approach) && (
+            <div className="v2-ph__story">
+              {w.problem && (
+                <div>
+                  <h2>상황</h2>
+                  <p>{w.problem}</p>
+                </div>
+              )}
+              {w.approach && (
+                <div>
+                  <h2>한 일</h2>
+                  <p>{w.approach}</p>
+                </div>
+              )}
             </div>
-            <div>
-              <h2>한 일</h2>
-              <p>{w.approach}</p>
-            </div>
-          </div>
+          )}
           {(w.link || w.note) && (
             <div className="v2-ph__foot">
               {w.link && (
@@ -105,10 +117,32 @@ function WorkPage({ id }: Props) {
             <section className="v2-gal v2-wrap" key={gi}>
               {g.title && <h2 className="v2-gal__title">{g.title}</h2>}
               {/* 긴 상세페이지는 가운데에 원래 폭 그대로, 나머지는 크게 */}
-              {tall.length > 0 ? (
+              {g.layout === "pair" && tall.length > 1 ? (
+                <div className="v2-pair">
+                  {tall.map((d) => (
+                    <figure className="v2-pair__item" key={d.src}>
+                      <img src={d.src} alt={d.caption} loading="lazy" decoding="async" />
+                      <figcaption>{d.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : tall.length > 0 ? (
                 <figure className="v2-fig v2-fig--tall">
                   <img src={tall[0].src} alt={tall[0].caption} loading="lazy" decoding="async" />
                 </figure>
+              ) : g.layout === "masonry" ? (
+                <div className="v2-masonry">
+                  {[g.items.filter((d) => d.col !== 2), g.items.filter((d) => d.col === 2)].map((col, ci) => (
+                    <div className="v2-masonry__col" key={ci}>
+                      {col.map((d) => (
+                        <figure className="v2-fig is-contain" key={d.src}>
+                          <img src={d.src} alt={d.caption || w.title} loading="lazy" decoding="async" />
+                          {d.caption && <figcaption>{d.caption}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               ) : (
                 <div className={`v2-gal__grid${many ? " is-many" : ""}${g.items.length === 3 || g.layout === "feature-top" ? " is-lead" : ""}`}>
                   {g.items.map((d) => (
