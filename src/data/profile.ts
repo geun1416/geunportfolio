@@ -14,4 +14,19 @@ export const FACTS = [
   { value: "210쪽", label: "디자인한 제안 · 발표 자료" },
 ];
 
+// v2 About: 숫자 대신 강점 세 가지
+export const V2_FACTS = [
+  { value: "10년", label: "2016년부터 웹디자인" },
+  { value: "디자인 + 코드", label: "디자인한 화면을 직접 퍼블리싱" },
+  { value: "팀장", label: "기획부터 산출물 관리까지" },
+];
+
+// v2 About: 쓰는 도구를 분야별로
+export const TOOL_GROUPS = [
+  { label: "Design", items: ["Figma", "Photoshop", "Illustrator"] },
+  { label: "Develop", items: ["HTML/CSS", "JavaScript", "React", "Next.js", "TypeScript", "Git", "VS Code"] },
+  { label: "Document", items: ["PowerPoint", "Excel", "Word", "한글(HWP)", "Notion"] },
+  { label: "AI · Etc", items: ["ChatGPT", "Claude", "Firefly", "Freepik", "Canva"] },
+];
+
 export const TOOLS = ["Figma", "Photoshop", "Illustrator", "PowerPoint", "HTML/CSS", "ChatGPT · Firefly · Freepik"];

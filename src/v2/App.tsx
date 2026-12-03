@@ -7,6 +7,7 @@ import Enter from "../components/Enter/Enter";
 import Sound from "../components/Sound/Sound";
 import Snow from "../components/Snow/Snow";
 import { Garland } from "../components/Xmas/Xmas";
+import SnowCursor from "../components/Xmas/SnowCursor";
 import ThemeToggle from "../components/ThemeToggle/ThemeToggle";
 import { isXmas } from "../lib/season";
 
@@ -46,6 +47,7 @@ function App() {
     <>
       <Enter key={introKey} />
       {isXmas && <Snow sparkle={entering} />}
+      {isXmas && window.matchMedia("(hover: hover) and (pointer: fine)").matches && <SnowCursor />}
       <header className="v2-head">
         <div className="v2-wrap v2-head__in">
           <a className="v2-logo" href="#/" onClick={toIntro}>

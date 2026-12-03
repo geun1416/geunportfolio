@@ -65,10 +65,11 @@ a { color: inherit; text-decoration: none; }
 .v2-about__text { margin-top: 18px; max-width: 760px; font-size: 1.02rem; line-height: 1.85; color: var(--color-text-muted); }
 .v2-facts { list-style: none; margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .v2-facts li { padding-top: 18px; border-top: 1px solid var(--color-border); }
-.v2-facts strong { display: block; font-family: var(--font-en); font-weight: 700; font-size: 2.2rem; letter-spacing: -0.03em; }
+.v2-facts strong { display: block; font-family: var(--font-en); font-weight: 700; font-size: 1.9rem; letter-spacing: -0.03em; }
 .v2-facts span { display: block; margin-top: 6px; font-size: 0.9rem; color: var(--color-text-muted); }
-.v2-tools { margin-top: 36px; font-size: 0.92rem; color: var(--color-text-muted); }
-.v2-tools span { margin-right: 14px; font-family: var(--font-en); font-weight: 600; color: var(--color-text); }
+.v2-tools { margin-top: 36px; display: grid; gap: 10px; font-size: 0.92rem; color: var(--color-text-muted); }
+.v2-tools div { display: grid; grid-template-columns: 100px 1fr; gap: 14px; }
+.v2-tools dt { font-family: var(--font-en); font-weight: 600; color: var(--color-text); }
 .v2-exp__co + .v2-exp__co { margin-top: 40px; }
 .v2-exp__co-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1.5px solid var(--color-text); }
 .v2-exp__co-head strong { font-size: 1.1rem; }

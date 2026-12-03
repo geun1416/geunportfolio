@@ -22,7 +22,7 @@ export const GROUPS: Group[] = [
     title: "브랜드 · 홍보 디자인",
     show: 6,
     lead: "상세페이지, 기획전, 배너, 상품 썸네일부터 포스터 · 현수막 · 메뉴판까지 브랜드와 행사에 필요한 디자인을 만듭니다.",
-    ids: ["onbat", "auvelle", "mossy", "festival", "event", "cafe", "jazz", "youtube", "pilates", "makgeolli", "winebar", "dental", "academy", "booktalk", "nail", "bakery", "pet", "stay", "apt", "recycle", "greeting", "cardnews"],
+    ids: ["onbat", "auvelle", "mossy", "festival", "event", "cafe", "jazz", "pilates", "makgeolli", "winebar", "dental", "academy", "booktalk", "nail", "bakery", "pet", "stay", "apt", "recycle", "greeting", "cardnews"],
   },
   {
     id: "kac",

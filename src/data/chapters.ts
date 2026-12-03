@@ -661,10 +661,10 @@ export const CHAPTERS: Chapter[] = [
         period: "2026",
         role: "디자인 · 일러스트",
         tools: "",
-        summary: "가상 지자체의 분리배출 안내를 직접 그린 아이콘과 함께 카드뉴스 5장으로 만들었습니다.",
+        summary: "가상 지자체의 분리배출 안내를 직접 그린 일러스트와 함께 카드뉴스 6장으로 만들었습니다.",
         problem: "누구나 알 것 같지만 헷갈리는 분리배출 방법을, 글을 많이 읽지 않아도 이해되게 전해야 했습니다.",
-        approach: "표지 → 비우고 헹구기 → 종류별로 나누기 → 헷갈리는 것 → 마무리 순서로 한 장에 한 가지만 담았습니다. 페트병 · 캔 · 종이 같은 품목을 같은 선 굵기의 아이콘으로 직접 그려 글보다 그림이 먼저 보이게 했고, 공공 캠페인답게 밝은 초록과 노랑을 썼습니다.",
-        result: "카드뉴스 5장 (1080×1080), 품목 아이콘 6종",
+        approach: "표지 → 비우고 헹구기 → 라벨 떼고 누르기 → 종류별로 모으기 → 헷갈리는 것 O/X → 배출 요일 순서로 한 장에 한 가지만 담았습니다. 페트병 · 캔 · 종이 · 유리 · 비닐 · 스티로폼을 같은 스타일의 일러스트로 직접 그려 글보다 그림이 먼저 보이게 했고, 짙은 초록과 노랑으로 공공 캠페인다운 신뢰감과 친근함을 함께 냈습니다.",
+        result: "카드뉴스 6장 (1080×1080), 품목 일러스트 6종",
         note: "가상의 지자체(해온시)로 만든 개인 작업입니다. 안내 내용은 일반적인 분리배출 방법을 예시로 정리했습니다.",
         panels: 1,
         images: {
@@ -673,18 +673,20 @@ export const CHAPTERS: Chapter[] = [
           frame: "plain",
           pages: [
             {
-              title: "카드뉴스 5장",
+              title: "카드뉴스 6장",
               layout: "gallery",
               items: [
-                { src: "/works/recycle/c1.webp", caption: "01", frame: "plain", fit: "contain" },
-                { src: "/works/recycle/c2.webp", caption: "02", frame: "plain", fit: "contain" },
-                { src: "/works/recycle/c3.webp", caption: "03", frame: "plain", fit: "contain" },
-                { src: "/works/recycle/c4.webp", caption: "04", frame: "plain", fit: "contain" },
-                { src: "/works/recycle/c5.webp", caption: "05", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c1.webp", caption: "01 표지", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c2.webp", caption: "02 비우고 헹구기", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c3.webp", caption: "03 라벨 떼고 누르기", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c4.webp", caption: "04 종류별로 모으기", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c5.webp", caption: "05 헷갈리는 것", frame: "plain", fit: "contain" },
+                { src: "/works/recycle/c6.webp", caption: "06 배출 요일", frame: "plain", fit: "contain" },
               ],
             },
           ],
         },
+
       },
       {
         id: "greeting",
@@ -723,7 +725,7 @@ export const CHAPTERS: Chapter[] = [
         tools: "",
         summary: "새로 문을 여는 동네 치과의 3단 접지 리플렛을 바깥면과 안쪽면으로 만들었습니다.",
         problem: "처음 오는 환자가 진료 시간, 위치, 진료 과목, 진료 순서를 리플렛 한 장에서 모두 찾을 수 있어야 했습니다.",
-        approach: "접었을 때 보이는 표지에는 밝은 진료실 사진과 한 줄 메시지만 두고, 펼치면 진료 과목 → 원장 소개 → 진료 순서로 읽히게 나눴습니다. 하늘색 한 가지 색과 선 아이콘으로 깨끗하고 차분한 병원 인상을 냈습니다.",
+        approach: "접었을 때 보이는 표지에는 진료실 사진과 한 줄 메시지를, 뒷면에는 진료 시간과 약도를 두었습니다. 펼치면 진료 과목 → 원장 인사 → 진료 순서로 읽히게 나누고, 하늘색과 남색 두 가지 색, 직접 그린 선 아이콘, 큰 글씨로 처음 오는 환자도 한 번에 찾을 수 있게 했습니다.",
         result: "3단 리플렛 1종 (A4, 바깥면 · 안쪽면)",
         note: "가상의 병원(맑은숲치과)으로 만든 개인 작업입니다. 의료진 · 연락처 · 시간은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
         panels: 1,
@@ -745,14 +747,14 @@ export const CHAPTERS: Chapter[] = [
       {
         id: "academy",
         client: "개인 작업",
-        title: "수학학원 모집 전단 · 현수막",
+        title: "수학학원 모집 전단 · 현수막 · SNS",
         period: "2026",
         role: "디자인 · AI 이미지 생성 후 보정",
         tools: "",
-        summary: "겨울방학 특강을 알리는 수학학원 A4 전단과 가로 현수막을 원색과 굵은 서체로 만들었습니다.",
+        summary: "겨울방학 특강을 알리는 수학학원 A4 전단, 가로 현수막, 인스타그램 게시물을 남색 · 노랑 원색과 굵은 서체로 만들었습니다.",
         problem: "학원 전단은 길에서 받아 잠깐 보고 버려지기 쉬워서, 한눈에 무슨 학원인지와 연락처가 남아야 했습니다.",
-        approach: "노랑 · 빨강 · 파랑 원색과 둥글고 굵은 제목 서체로 시선을 먼저 잡고, 장점은 번호를 붙인 세 칸으로 줄였습니다. 아래쪽에는 전화번호와 할인 쿠폰을 크게 넣고, 현수막은 같은 제목과 전화번호만 남겼습니다.",
-        result: "전단 1종 (A4), 가로 현수막 1종",
+        approach: "위쪽 남색 영역에 굵은 제목과 노트 사진으로 시선을 잡고, 아래쪽에는 학년별 프로그램 세 개, 학원 장점, 수업 기간을 순서대로 정리했습니다. 맨 아래 노란 띠에 전화번호와 체험 수업 쿠폰을 크게 넣어 버려지기 전에 연락처가 남게 했고, 현수막과 SNS는 같은 제목 · 색 · 사진으로 맞췄습니다.",
+        result: "전단 1종 (A4), 가로 현수막 1종, 인스타그램 게시물 1종 (1080×1350)",
         note: "가상의 학원(오름수학학원)으로 만든 개인 작업입니다. 연락처 · 혜택은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
         panels: 1,
         images: {
@@ -761,14 +763,19 @@ export const CHAPTERS: Chapter[] = [
           frame: "plain",
           pages: [
             {
-              title: "전단 · 현수막",
+              title: "전단 · SNS",
               items: [
                 { src: "/works/academy/flyer.webp", caption: "전단 A4", frame: "plain", fit: "contain" },
-                { src: "/works/academy/banner.webp", caption: "가로 현수막", frame: "plain", fit: "contain" },
+                { src: "/works/academy/sns.webp", caption: "인스타그램 1080×1350", frame: "plain", fit: "contain" },
               ],
+            },
+            {
+              title: "현수막",
+              items: [{ src: "/works/academy/banner.webp", caption: "가로 현수막", frame: "plain", fit: "contain" }],
             },
           ],
         },
+
       },
       {
         id: "winebar",
@@ -916,11 +923,11 @@ export const CHAPTERS: Chapter[] = [
         period: "2026",
         role: "디자인 · AI 이미지 생성 후 보정",
         tools: "",
-        summary: "수제 강아지 간식을 860px 상세페이지로, 원료부터 상품 정보까지 요즘 펫 브랜드처럼 깔끔하게 만들었습니다.",
+        summary: "수제 강아지 간식을 860px 상세페이지로, 원료 · 제조 과정 · 급여량까지 보호자가 궁금한 순서대로 만들었습니다.",
         problem: "보호자가 가장 궁금해하는 원료와 안전성을, 귀여움보다 믿음이 먼저 가도록 전해야 했습니다.",
-        approach: "노란 색면과 큰 강아지 사진으로 시작하고, 제목은 기하학적인 한글 서체로 단정하게 잡았습니다. 장점은 번호와 선으로 나눈 목록으로, 상품 정보는 검정 바탕 표로 정리해 군더더기 없이 읽히게 했습니다.",
-        result: "상세페이지 1종 (860px)",
-        note: "가상의 상품으로 만든 개인 작업입니다. 원재료 · 급여량은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
+        approach: "머스터드 색면과 큰 강아지 사진으로 시작해 패키지 → 원료 세 가지와 비율 → 넣지 않은 것 → 만드는 과정 → 크기 → 체중별 급여량 → 상품 정보 순서로 이어지게 했습니다. 원료 · 과정 · 급여량은 직접 그린 아이콘과 막대로 보여 주고, 제목은 단정한 세리프 서체로 잡아 귀여움보다 믿음이 먼저 가게 했습니다.",
+        result: "상세페이지 1종 (860px), 패키지 디자인 1종",
+        note: "가상의 브랜드(BARK & BITE)로 만든 개인 작업입니다. 원재료 · 비율 · 급여량은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
         panels: 1,
         images: {
           main: "/works/pet/cover.webp",
@@ -943,10 +950,10 @@ export const CHAPTERS: Chapter[] = [
         period: "2026",
         role: "디자인 · AI 이미지 생성 후 보정",
         tools: "",
-        summary: "숲속 독채 펜션의 여름 얼리버드 웹배너와 카드뉴스 3장을 시원한 톤으로 만들었습니다.",
+        summary: "숲속 독채 펜션의 여름 얼리버드 웹배너와 인스타그램 카드뉴스 5장을 숲과 노을 톤으로 만들었습니다.",
         problem: "성수기 전에 예약을 받아야 해서, 펜션의 매력과 할인 혜택을 짧게 전해야 했습니다.",
-        approach: "사진을 크게 쓰고 남색 그림자 위에 제목을 올려 시원하게 보이게 했습니다. 제목은 단정한 바탕체, 영문 포인트는 이탤릭 세리프로 휴양지 분위기를 냈고, 카드뉴스는 공간 → 바비큐 → 가격 순서로 나눠 마지막 장에서 할인 전후 가격을 비교해 보여 주었습니다.",
-        result: "웹배너 1종 (1920×720), 카드뉴스 3장 (1080×1080)",
+        approach: "배너는 사진을 크게 쓰고 왼쪽을 짙은 숲색으로 덮어 제목과 할인 정보를 올렸습니다. 카드뉴스는 표지 → 공간 → 저녁 바비큐 → 요금 → 예약 방법 순서로 나눠 마지막까지 넘겨 보면 예약까지 이어지게 했고, 바탕체 제목과 이탤릭 영문으로 휴양지 분위기를 냈습니다.",
+        result: "웹배너 1종 (1920×720), 카드뉴스 5장 (1080×1350)",
         note: "가상의 숙소(쉼표스테이)로 만든 개인 작업입니다. 가격 · 혜택은 예시이며, 사진은 AI 이미지 생성 후 보정했습니다.",
         panels: 1,
         images: {
@@ -956,21 +963,22 @@ export const CHAPTERS: Chapter[] = [
           pages: [
             {
               title: "웹배너",
-              items: [
-                { src: "/works/stay/banner.webp", caption: "PC 메인 배너 1920×720", frame: "plain", fit: "contain" },
-              ],
+              items: [{ src: "/works/stay/banner.webp", caption: "PC 메인 배너 1920×720", frame: "plain", fit: "contain" }],
             },
             {
-              title: "카드뉴스 3장",
+              title: "카드뉴스 5장",
               layout: "gallery",
               items: [
-                { src: "/works/stay/c1.webp", caption: "01", frame: "plain", fit: "contain" },
-                { src: "/works/stay/c2.webp", caption: "02", frame: "plain", fit: "contain" },
-                { src: "/works/stay/c3.webp", caption: "03", frame: "plain", fit: "contain" },
+                { src: "/works/stay/c1.webp", caption: "01 표지", frame: "plain", fit: "contain" },
+                { src: "/works/stay/c2.webp", caption: "02 공간", frame: "plain", fit: "contain" },
+                { src: "/works/stay/c3.webp", caption: "03 저녁", frame: "plain", fit: "contain" },
+                { src: "/works/stay/c4.webp", caption: "04 요금", frame: "plain", fit: "contain" },
+                { src: "/works/stay/c5.webp", caption: "05 예약 방법", frame: "plain", fit: "contain" },
               ],
             },
           ],
         },
+
       },
       {
         id: "apt",
@@ -1001,6 +1009,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: "youtube",
+        hidden: true,
         client: "개인 작업",
         title: "유튜브 썸네일 · 채널아트",
         period: "2026",

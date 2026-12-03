@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { ARCHIVE, COMPANIES } from "../data/archive";
-import { EMAIL, FACTS, TOOLS } from "../data/profile";
+import { EMAIL, V2_FACTS, TOOL_GROUPS } from "../data/profile";
 import Card from "./Card";
 import GroupHead from "./GroupHead";
 import { GROUPS, SHOW, groupItems } from "./data";
@@ -26,9 +26,11 @@ function Home({ section }: Props) {
           보기 좋고 이해하기 쉽게 디자인합니다.
         </h1>
         <p className="v2-hero__desc">
-          2016년 상세페이지 디자인으로 시작해 웹·모바일 화면, 홍보물, 제안서까지 만들어 왔습니다.{" "}
+          2016년 웹디자인으로 시작해 퍼블리싱을 배우며 디자인한 화면을 직접 구현해 왔습니다.{" "}
           <br />
-          화면 구조를 기획하고 직접 퍼블리싱까지 할 수 있어, 실제로 만들어지는 디자인을 합니다.
+          실무와 대학 공부를 병행하며 디자인과 코딩을 더 깊이 익혔고,{" "}
+          <br />
+          팀장으로 기획부터 디자인, 퍼블리싱까지 이끌어 왔습니다.
         </p>
         <div className="v2-hero__cta">
           <a className="v2-btn v2-btn--solid" href="#/work">
@@ -73,20 +75,24 @@ function Home({ section }: Props) {
         <div className="v2-about__body">
           <p className="v2-about__lead">웹 화면부터 인쇄물, 제안서까지 보이는 것은 모두 디자인합니다.</p>
           <p className="v2-about__text">
-            상세페이지와 웹 디자인으로 시작해 화면 기획과 제안서 디자인까지 맡아 왔습니다. 복잡한 내용을 정리해 한눈에 보이는 화면과 문서로 만드는 일을 합니다.
+            웹디자인으로 시작해 퍼블리싱, 화면 기획, 제안서와 산출물 문서까지 맡아 왔습니다. 복잡한 내용을 정리해 한눈에 보이는 화면과 문서로 만드는 일을 합니다.
           </p>
           <ul className="v2-facts">
-            {FACTS.map((f) => (
+            {V2_FACTS.map((f) => (
               <li key={f.value}>
                 <strong>{f.value}</strong>
                 <span>{f.label}</span>
               </li>
             ))}
           </ul>
-          <p className="v2-tools">
-            <span>Tools</span>
-            {TOOLS.join("  ·  ")}
-          </p>
+          <dl className="v2-tools">
+            {TOOL_GROUPS.map((g) => (
+              <div key={g.label}>
+                <dt>{g.label}</dt>
+                <dd>{g.items.join("  ·  ")}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
