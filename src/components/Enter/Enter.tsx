@@ -34,7 +34,7 @@ function Enter() {
         <h1 className="enter__name">Kim Jieun</h1>
         <p className="enter__thanks">{isXmas ? "방문해 주셔서 감사합니다. 따뜻한 연말 보내세요." : "방문해 주셔서 감사합니다."}</p>
         <button type="button" className="enter__btn" onClick={() => enter(true)} autoFocus>
-          <span>Enter</span>
+          <span>Come in</span>
           <i aria-hidden="true">→</i>
         </button>
         <button type="button" className="enter__quiet" onClick={() => enter(false)}>
@@ -47,7 +47,7 @@ function Enter() {
           <i />
           <i />
         </span>
-        {isXmas ? "잔잔한 캐럴과 함께 시작합니다" : "잔잔한 배경 음악과 함께 시작합니다"}
+        {isXmas ? "BGM과 함께 시작합니다" : "잔잔한 배경 음악과 함께 시작합니다"}
       </p>
     </div>
   );

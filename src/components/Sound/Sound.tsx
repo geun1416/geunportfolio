@@ -59,6 +59,12 @@ function Sound() {
       setOn(want);
       try { localStorage.setItem(KEY, want ? "on" : "off"); } catch { /* 저장 불가 환경 */ }
       if (want) start();
+      else if (audio.current && !audio.current.paused) {
+        // 인사 화면을 다시 열고 '소리 없이 보기'를 고른 경우 재생 중인 음악을 끔
+        const a = audio.current;
+        ramp(0, () => a.pause());
+        setPlaying(false);
+      }
     };
     window.addEventListener("sound:set", onSet);
     return () => window.removeEventListener("sound:set", onSet);

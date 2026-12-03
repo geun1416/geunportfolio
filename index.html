@@ -8,10 +8,8 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Kim Jieun | Design Portfolio</title>
     <script>
-      // 시스템 설정(라이트/다크)으로 테마를 먼저 정해 깜빡임 방지
-      (function () {
-        document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      })();
+      // 기본은 다크. 상단의 Light / Dark 버튼으로 바꿀 수 있음 (깜빡임 방지로 먼저 지정)
+      document.documentElement.dataset.theme = "dark";
     </script>
   </head>
   <body>

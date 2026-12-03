@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 // 화면 전체에 은은하게 내리는 눈. 클릭을 막지 않고, 움직임 줄이기 설정이면 표시하지 않음
-function Snow() {
+function Snow({ sparkle = true }: { sparkle?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -27,6 +27,23 @@ function Snow() {
       s: Math.random() * Math.PI * 2,
       a: 0.3 + Math.random() * 0.4,
     }));
+    // 금빛 반짝이: 제자리에서 천천히 켜졌다 꺼짐
+    const sparks = Array.from({ length: sparkle ? Math.round(count / 3) : 0 }, () => ({ x: Math.random() * w, y: Math.random() * h, p: Math.random() * Math.PI * 2, sp: 0.012 + Math.random() * 0.02, r: 3 + Math.random() * 4 }));
+    const star = (x: number, y: number, r: number, a: number) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = `rgba(244,194,79,${a})`;
+      ctx.shadowColor = "rgba(255,214,120,0.9)";
+      ctx.shadowBlur = 8 * a;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r);
+      ctx.quadraticCurveTo(0, 0, -r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r);
+      ctx.fill();
+      ctx.restore();
+    };
     const color = () => (document.documentElement.dataset.theme === "dark" ? "230,236,242" : "176,190,204");
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
@@ -44,6 +61,16 @@ function Snow() {
         ctx.fillStyle = `rgba(${c},${f.a})`;
         ctx.fill();
       }
+      for (const s of sparks) {
+        s.p += s.sp;
+        const a = Math.max(0, Math.sin(s.p));
+        if (s.p > Math.PI * 2) {
+          s.p = 0;
+          s.x = Math.random() * w;
+          s.y = Math.random() * h;
+        }
+        if (a > 0.02) star(s.x, s.y, s.r * (0.6 + a * 0.4), a * 0.9);
+      }
       raf = requestAnimationFrame(tick);
     };
     tick();
@@ -52,7 +79,7 @@ function Snow() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [sparkle]);
 
   return <canvas ref={ref} aria-hidden="true" style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 210, pointerEvents: "none" }} />;
 }
