@@ -21,7 +21,7 @@ type Page = { chapter?: Chapter; node: (no: number) => ReactNode };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function Sheet({ no, chapter, children, className = "" }: { no: number; chapter?: Chapter; children: ReactNode; className?: string }) {
+export function Sheet({ no, chapter, children, className = "" }: { no: number; chapter?: Chapter; children: ReactNode; className?: string }) {
   return (
     <section className={`sheet ${className}`} style={chapter ? ({ "--kw": `var(${chapter.token})` } as React.CSSProperties) : undefined}>
       {children}
@@ -49,7 +49,7 @@ const detailsOf = (w: Work, page: number): { title: string; layout?: Layout; ite
   return { title: "Detail", layout: w.images?.detailLayout, items: w.images?.details ?? [] };
 };
 
-function Overview({ w, index, chapter, hideExtras }: { w: Work; index: number; chapter: Chapter; hideExtras?: boolean }) {
+export function Overview({ w, index, chapter, hideExtras }: { w: Work; index: number; chapter: Chapter; hideExtras?: boolean }) {
   const img = w.images;
   return (
     <div className="ov">
@@ -152,7 +152,7 @@ function Overview({ w, index, chapter, hideExtras }: { w: Work; index: number; c
 
 type DetailData = { title: string; layout?: Layout; items: Detail[] };
 
-function DetailSheet({ w, index, page, data }: { w: Work; index: number; page: number; data?: DetailData }) {
+export function DetailSheet({ w, index, page, data }: { w: Work; index: number; page: number; data?: DetailData }) {
   const d = data ?? detailsOf(w, page);
   const isRearrange = !data && !!w.images?.rearrange && page === 0;
   return (
